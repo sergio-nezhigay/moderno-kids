@@ -1,0 +1,279 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb_PpErEE": {
+      "type": "breadcrumb",
+      "name": "Breadcrumb",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_tag": "h4"
+          }
+        },
+        "vendor": {
+          "type": "vendor",
+          "disabled": true,
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "payment_terms": {
+          "type": "payment_terms",
+          "settings": {}
+        },
+        "separator": {
+          "type": "separator",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "collapse_content": false,
+            "show_below_gallery": true
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_style": "dropdown",
+            "swatch_selector_style": "swatch",
+            "variant_image_options": "",
+            "size_chart_page": ""
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "info_product_Pf3M48": {
+          "type": "info_product",
+          "settings": {
+            "show_info_product": true
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": true,
+            "show_gift_card_recipient": true,
+            "atc_button_background": "#e32c2b",
+            "atc_button_text_color": "",
+            "payment_button_background": "",
+            "payment_button_text_color": ""
+          }
+        },
+        "text_with_img_XVLqn6": {
+          "type": "text_with_img",
+          "settings": {
+            "image_mian": "shopify://shop_images/box-icon_1.svg",
+            "text_main": "<p>Free Shipping on ALL Orders</p>"
+          }
+        },
+        "text_with_img_pAMdct": {
+          "type": "text_with_img",
+          "settings": {
+            "image_mian": "shopify://shop_images/coin-svgrepo-com.svg",
+            "text_main": "<p>60 day returns</p>"
+          }
+        },
+        "complementary_products": {
+          "type": "complementary_products",
+          "settings": {
+            "title": "Pairs well with",
+            "products_count": 2,
+            "show_below_gallery": true,
+            "stack_products": false,
+            "show_quick_buy": true
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "vendor",
+        "price",
+        "payment_terms",
+        "separator",
+        "description",
+        "variant_picker",
+        "quantity_selector",
+        "info_product_Pf3M48",
+        "buy_buttons",
+        "text_with_img_XVLqn6",
+        "text_with_img_pAMdct",
+        "complementary_products"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "container_size": "xl",
+        "product_info_size": 40,
+        "show_sticky_add_to_cart": false,
+        "center_basic_info": true,
+        "desktop_media_layout": "carousel_thumbnails_bottom",
+        "desktop_media_grid_gap": 30,
+        "mobile_controls": "thumbnails",
+        "enable_media_autoplay": true,
+        "enable_video_looping": true,
+        "enable_image_zoom": true,
+        "max_image_zoom_level": 1.5
+      }
+    },
+    "tabs_info_product_UDwy9H": {
+      "type": "tabs-info-product",
+      "blocks": {
+        "tab_bxYJtR": {
+          "type": "tab",
+          "settings": {
+            "title": "Description",
+            "icon": "",
+            "content": "{{ product.description }}",
+            "placeholder_text": "Share additional product information such as usage instructions, sizing guides, etc."
+          }
+        },
+        "tab_VHn89M": {
+          "type": "tab",
+          "settings": {
+            "title": "Product Care",
+            "icon": "",
+            "content": "",
+            "placeholder_text": "Share additional product information such as usage instructions, sizing guides, etc."
+          }
+        },
+        "tab_yNiczT": {
+          "type": "tab",
+          "settings": {
+            "title": "Gallery",
+            "icon": "",
+            "content": "",
+            "placeholder_text": "Share additional product information such as usage instructions, sizing guides, etc."
+          }
+        }
+      },
+      "block_order": [
+        "tab_bxYJtR",
+        "tab_VHn89M",
+        "tab_yNiczT"
+      ],
+      "name": "Product Tabs",
+      "settings": {}
+    },
+    "faq_QDN8t9": {
+      "type": "faq",
+      "blocks": {
+        "question_xde9Tf": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship overseas?",
+            "answer": "<p>Yes, we ship all over the world. Shipping costs will apply, and will be added at checkout. We run discounts and promotions all year, so stay tuned for exclusive deals.</p>"
+          }
+        },
+        "question_JAVqD3": {
+          "type": "question",
+          "settings": {
+            "question": "How long will it take to get my orders?",
+            "answer": "<p>It depends on where you are. Orders processed here will take 5-7 business days to arrive. Overseas deliveries can take anywhere from 7-16 days. Delivery details will be provided in your confirmation email.</p>"
+          }
+        },
+        "question_xFcDxw": {
+          "type": "question",
+          "settings": {
+            "question": "Any question?",
+            "answer": "<p>You can contact us through our contact page! We will be happy to assist you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_xde9Tf",
+        "question_JAVqD3",
+        "question_xFcDxw"
+      ],
+      "name": "t:sections.faq.presets.faq.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "show_categories": false,
+        "subheading": "Need help?",
+        "title": "Frequently Asked Questions",
+        "content": ""
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "hide_product_information": false,
+        "stack_products": false,
+        "recommendations_count": 10,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "title": "Related products",
+        "content": ""
+      }
+    },
+    "17588038230122690e": {
+      "type": "apps",
+      "blocks": {
+        "stamped_reviews_full_page_iKpjHc": {
+          "type": "shopify://apps/stamped-reviews/blocks/full-page/a103faaf-2125-4b0e-89fa-de5149736723",
+          "settings": {
+            "product_image": true,
+            "take": 30,
+            "label_substitute": "",
+            "color_star": "",
+            "color_verified": "",
+            "color_text": "",
+            "color_link": "",
+            "review_ids": "",
+            "product_ids": "",
+            "category": "",
+            "product_brand": "",
+            "tags": "",
+            "min_rating": "none",
+            "fill_empty": false,
+            "random": false,
+            "with_photos": false
+          }
+        }
+      },
+      "block_order": [
+        "stamped_reviews_full_page_iKpjHc"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    }
+  },
+  "order": [
+    "breadcrumb_PpErEE",
+    "main",
+    "tabs_info_product_UDwy9H",
+    "faq_QDN8t9",
+    "related-products",
+    "17588038230122690e"
+  ]
+}

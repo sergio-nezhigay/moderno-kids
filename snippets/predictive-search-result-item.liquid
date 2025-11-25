@@ -16,6 +16,8 @@ Supported variables
 
 {%- case type -%}
   {%- when 'product' -%}
+    {% unless product.template_suffix == 'cps' %}
+
     <div class="md-max:hidden">
       {%- render 'product-card', product: product, show_quick_buy: false -%}
     </div>
@@ -23,6 +25,8 @@ Supported variables
     <div class="md:hidden">
       {%- render 'product-card-horizontal', product: product, show_quick_buy: false -%}
     </div>
+    {% endunless %}
+
 
   {%- when 'query' -%}
     <div>

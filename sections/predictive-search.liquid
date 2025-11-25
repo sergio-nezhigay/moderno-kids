@@ -14,13 +14,25 @@ Supported variables
 
 Nothing
 {%- endcomment -%}
-
+<style>
+.main-search-button button:hover{
+  border: 1px solid white !important;
+  color: white !important;
+}
+</style>
 {%- if predictive_search.performed -%}
-  {%- assign results_count = 0 -%}
+{%- assign results_count = 0 -%}
+{%- assign has_valid_product = false -%}
 
-  {%- for resource in predictive_search.resources -%}
-    {%- assign results_count = results_count | plus: resource.last.size -%}
-  {%- endfor -%}
+{%- for product in predictive_search.resources.products -%}
+  {% if product.template_suffix != 'cps' or product.template_suffix == blank %}
+    {%- assign has_valid_product = true -%}
+  {% endif %}
+{%- endfor -%}
+
+{%- if has_valid_product -%}
+  {%- assign results_count = 1 -%}
+{%- endif -%}
 
   {%- if results_count > 0 -%}
     <div class="predictive-search__results {% if predictive_search.resources.queries.size > 0 %}predictive-search__results--with-suggestions{% endif %}">
@@ -65,10 +77,11 @@ Nothing
 
             <div class="v-stack gap-8 sm:gap-12">
               <div class="predictive-search__products" style="--product-list-items-per-row: {{ products_count }}">
+
                 {%- render 'predictive-search-result-item' for product_results as product, type: 'product' -%}
               </div>
 
-              <div class="justify-self-start sm:justify-self-center">
+              <div class="justify-self-start sm:justify-self-center main-search-button">
                 {%- assign button_content = 'search.general.view_all_results' | t -%}
                 {%- render 'button', type: 'submit', form: 'predictive-search-form', content: button_content -%}
               </div>

@@ -11,7 +11,40 @@
   "sections": {
     "main": {
       "type": "main-cart",
-      "settings": {}
+      "blocks": {
+        "text_MAYDRj": {
+          "type": "text",
+          "settings": {
+            "main_text": "<h3>*PLEASE NOTE THAT WE CAN ONLY SHIP ORDERS TO VERIFIED BILLING ADDRESS</h3>"
+          }
+        },
+        "text_DWpnFy": {
+          "type": "text",
+          "settings": {
+            "main_text": "<h3>*USE PAYPAL CHECKOUT IF YOU NEED IT SHIPPED TO AN ALTERNATIVE ADDRESS</h3>"
+          }
+        },
+        "text_qWTXnr": {
+          "type": "text",
+          "settings": {
+            "main_text": "<h3>*ALL PACKAGES SHIPPED INSURED WITH SIGNATURE+DELIVERY CONFIRMATION</h3>"
+          }
+        }
+      },
+      "block_order": [
+        "text_MAYDRj",
+        "text_DWpnFy",
+        "text_qWTXnr"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "show_cart_note": true,
+        "allow_discount_application": false,
+        "show_order_weight": false,
+        "show_shipping_text": true,
+        "show_accelerated_buttons": false,
+        "show_shipping_estimator": false
+      }
     }
   },
   "order": [

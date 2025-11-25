@@ -1,0 +1,138 @@
+<style>
+.breadcrumb-main-product .breadcrumb__list-item + .breadcrumb__list-item:before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin: 0 8px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23000' stroke-width='2' viewBox='0 0 24 24'><path d='M9 18l6-6-6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.breadcrumb--floating.breadcrumb-main-product .breadcrumb__list-item{
+  display: flex;
+  align-items: center;
+  line-height: normal;
+}
+.breadcrumb-main-product .breadcrumb__list{
+  column-gap: 0;
+}
+.breadcrumb--floating.breadcrumb-main-product{
+  position: relative;
+  width: fit-content;
+}
+.breadcrumb--floating.breadcrumb-main-product .breadcrumb__list-item.breadcrumb__list-item_sku-mobile{
+  display: none;
+}
+{% comment %} .breadcrumb--floating.breadcrumb-main-product{
+  max-width: 1453px;
+  margin: 0 auto;
+  width: auto;
+} {% endcomment %}
+@media(min-width: 1000px){
+  .breadcrumb--floating.breadcrumb-main-product{
+    inset-inline-start: 0;
+    --container-max-width: var(--container-xl-max-width);
+    --distance-to-bleed: max(var(--container-gutter), 50% - var(--container-max-width) / 2);
+    margin-inline-start: max(var(--container-gutter), 50% - var(--container-max-width) / 2);
+    margin-inline-end: max(var(--container-gutter), 50% - var(--container-max-width) / 2);
+  }
+}
+@media(max-width: 999px){
+  .breadcrumb-main-product .breadcrumb__list{
+    flex-wrap: wrap;
+    row-gap: 14px;
+  }
+  .breadcrumb--floating.breadcrumb-main-product{
+    display: flex;
+    position: static;
+    padding: 20px 10px;
+  }
+  .breadcrumb--floating.breadcrumb-main-product .breadcrumb__list-item.breadcrumb__list-item_sku-mobile{
+    display: flex;
+  }
+  .breadcrumb--floating.breadcrumb-main-product .breadcrumb__list-item.breadcrumb__list-item_product-main{
+    display: none;
+  }
+}
+</style>
+<nav class="breadcrumb breadcrumb--floating breadcrumb-main-product" aria-label="{{ 'general.breadcrumb.label' | t | escape }}">
+  <ol class="breadcrumb__list unstyled-list">
+    <li class="breadcrumb__list-item">
+      <a href="{{ routes.root_url }}" class="smallcaps {% unless show_image %}link-faded{% endunless %}">
+        <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="15" height="15" viewBox="0 0 50 50">
+          <path d="M 25 1.0507812 C 24.7825 1.0507812 24.565859 1.1197656 24.380859 1.2597656 L 1.3808594 19.210938 C 0.95085938 19.550938 0.8709375 20.179141 1.2109375 20.619141 C 1.5509375 21.049141 2.1791406 21.129062 2.6191406 20.789062 L 4 19.710938 L 4 46 C 4 46.55 4.45 47 5 47 L 19 47 L 19 29 L 31 29 L 31 47 L 45 47 C 45.55 47 46 46.55 46 46 L 46 19.710938 L 47.380859 20.789062 C 47.570859 20.929063 47.78 21 48 21 C 48.3 21 48.589063 20.869141 48.789062 20.619141 C 49.129063 20.179141 49.049141 19.550938 48.619141 19.210938 L 25.619141 1.2597656 C 25.434141 1.1197656 25.2175 1.0507812 25 1.0507812 z M 35 5 L 35 6.0507812 L 41 10.730469 L 41 5 L 35 5 z"></path>
+        </svg>
+      </a>
+    </li>
+
+    <li class="breadcrumb__list-item breadcrumb__list-item_product-main">
+      <a href="/products/{{ product.handle }}" aria-current="page" class="smallcaps {% unless show_image %}link-faded{% endunless %}">{{ product.handle }}</a>
+    </li>
+    
+    <li class="breadcrumb__list-item breadcrumb__list-item_sku-mobile">
+      <a href="/products/{{ product.handle }}" aria-current="page" class="smallcaps {% unless show_image %}link-faded{% endunless %}">{{ product.variants.first.sku }}</a>
+    </li>
+  </ol>
+</nav>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const breadcrumbList = document.querySelector(".breadcrumb__list");
+
+  if (window.location.pathname.includes("/products/")) {
+    const referrer = document.referrer;
+
+    if (referrer.includes("/collections/")) {
+      try {
+        const url = new URL(referrer);
+        const segments = url.pathname.split("/");
+
+        const collectionHandle = segments[segments.indexOf("collections") + 1];
+
+        if (collectionHandle) {
+          sessionStorage.setItem("lastCollection", collectionHandle);
+        }
+      } catch (e) {
+        console.warn("Referrer parse error:", e);
+      }
+    }
+
+    const lastCollection = sessionStorage.getItem("lastCollection");
+
+    const li = document.createElement("li");
+    li.className = "breadcrumb__list-item";
+
+    if (lastCollection) {
+      li.innerHTML = `
+        <a href="/collections/${lastCollection}" class="smallcaps link-faded">
+          ${lastCollection.replace(/-/g, " ")}
+        </a>
+      `;
+    } else {
+      li.innerHTML = `
+        <a href="/collections/all-products" class="smallcaps link-faded">
+          all products
+        </a>
+      `;
+    }
+
+    const shopCrumb = breadcrumbList.children[0]; 
+    if (shopCrumb) {
+      shopCrumb.insertAdjacentElement("afterend", li);
+    }
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "Breadcrumb",
+  "settings": [],
+  "presets": [
+    {
+        "name": "Breadcrumb"
+    }
+  ]
+}
+{% endschema %}

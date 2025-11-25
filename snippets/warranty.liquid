@@ -1,0 +1,391 @@
+<style>
+.main-container-warranty .product__add-to-cart-copy{
+  background: none;
+  border: none;
+  display: block;
+  padding: 0;
+  padding-top: 22px;
+  width: 100%;
+}
+.product-info__block-item .cps br:nth-of-type(1){
+  display: flex !important;
+}
+.product-info__block-item .cps br:nth-of-type(-n+2) {
+  display: none;
+}
+.product-info__block-item .cps br,
+.product-info__block-item .cps br:nth-last-of-type(2) {
+  display: none;
+}
+.main-container-warranty .product__buy div.form__control.product__quantity_copy{
+  position: absolute;
+  left: 0;
+  top: 17px;
+  z-index: 999;
+}
+.main-container-warranty .product__buy div:first-child {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0 !important;
+  padding-bottom: 7px;
+}
+.main-container-warranty .product__buy .cps_warranty{
+  border: 1px solid silver;
+  color: black;
+  font-size: 11.5px;
+  height: 48px;
+  width: 100%;
+  padding: 0 10px;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  box-shadow: none;
+}
+.cps_warranty {
+  background: url('{{ "arrow_drop.svg" | asset_url }}') no-repeat right 10px center;
+  background-size: 16px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 30px;
+  transition: background-image 0.3s ease;
+}
+
+.cps_warranty.open {
+  background: url('{{ "arrow_drop_up.svg" | asset_url }}') no-repeat right 10px center;
+  background-size: 16px;
+}
+
+.main-container-warranty .product__add-to-cart-copy div p strong{
+  display: flex;
+}
+.main-container-warranty .product__add-to-cart-copy div p{
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: end;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 12px;
+  color: black;
+}
+.main-container-warranty .product__buy{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+}
+@media(max-width: 1300px){
+  .main-container-warranty .product__add-to-cart-copy div p{
+    flex-wrap: wrap;
+    flex-direction: column;
+    font-size: 11px;
+  }
+  .main-container-warranty .product__buy div.form__control.product__quantity_copy{
+    top: 25px;
+  }
+  .main-container-warranty .product__buy div.form__control.product__quantity_copy img{
+    width: 96px !important;
+  }
+}
+@media(max-width: 999px){
+  .main-container-warranty .product__add-to-cart-copy div p{
+    flex-direction: row;
+    justify-content: end;
+    gap: 20px;
+  }
+  .main-container-warranty .product__buy div.form__control.product__quantity_copy{
+    top: 1px;
+  }
+  .form__control.product__quantity_copy{ 
+    height: 48px;
+  }
+  .main-container-warranty .product__buy{
+    flex-wrap: nowrap;
+    gap: 40px;
+    align-items: end;
+  }
+}
+@media(max-width: 767px){
+  .main-container-warranty .product__add-to-cart-copy div p{
+    flex-direction: column;
+    gap: 4px;
+  }
+  .main-container-warranty .product__buy div.form__control.product__quantity_copy{
+    top: 25px;
+  }
+}
+@media(max-width: 630px){
+  .main-container-warranty .product__buy{
+    flex-wrap: wrap;
+    gap: 0;
+  }
+}
+@media(max-width: 500px){
+  .main-container-warranty .product__add-to-cart-copy div p{
+    flex-direction: column;
+  }
+}
+
+</style>
+<div id="cps_cart" class="cps_cart-{{ product.id }} main-container-warranty"></div>
+
+<script type="text/javascript" src ="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+
+<script type="text/javascript">
+  var cps_dealer_key = '5038';
+  var cps_item_id = '{{ product.id }}';
+  var cps_category1 = '{{ product.type }}'; ('{{ product.type | replace: "'", "" }}')
+  var cps_item_model = '{{ product.title }}'; ('{{ product.title | replace: "'", "" | replace: "-", ""}}')
+  var cps_item_url = '{{ product.url }}';               	
+  var cps_current_variant = '{{ current_variant.id }}';
+  var cps_site_url = window.location.href;
+  var cps_item_description = ""
+  
+  var cps_item_tags = []
+  
+  {% for tag in product.tags %}
+    cps_item_tags.push('{{ tag }}');
+  {% endfor %}
+  
+  cps_item_tags=cps_item_tags.toString()
+  
+  var cps_item_options = []
+  
+  {% for option in product.options %}
+    cps_item_options.push('{{ option }}');
+  {% endfor %}
+  
+  cps_item_options=cps_item_options.toString()
+  
+  var cps_product_variants = []
+  
+  {% for variant in product.variants %}
+    cps_product_variants.push ({
+      key: '{{ variant.id }}',
+      value: {"price":'{{ variant.price }}',"sku":'{{ variant.sku }}'}
+    });
+  {% endfor %}
+
+  $(document).ready(function() {
+    $('form[action="/cart/add"]').on('submit', function(e) {
+      var selectedVariantId = $(this).find('select[name="id"]').val() || $(this).find('input[name="id"]').val();
+      
+      {% for variant in product.variants %}
+        {% assign js_variant_title = variant.title | strip %}
+        
+        {% if js_variant_title contains '###' %}
+        	if (selectedVariantId == '{{ variant.id }}') {
+        	  e.preventDefault();
+        	  alert('This variant is not available for purchase.');
+        	  return false;
+        	}
+        {% endif %}
+      {% endfor %}
+    });
+    
+    function cleanupVariants() {
+      $('select[name="id"] option').each(function() {
+        if ($(this).text().includes('###')) {
+        	$(this).remove();
+        }
+      });
+      
+      $('.single-option-selector option').each(function() {
+        if ($(this).text().includes('###') || $(this).val().includes('###')) {
+        	$(this).remove();
+        }
+      });
+      
+      $('select option, .variant-option').each(function() {
+        var text = $(this).text() || $(this).attr('data-title') || '';
+        if (text.includes('###')) {
+        	$(this).remove();
+        }
+      });
+    }
+    
+    cleanupVariants();
+    setTimeout(cleanupVariants, 100);
+    setTimeout(cleanupVariants, 500);
+  });      	               	
+</script>
+
+<script type="text/javascript" src="https://www.cpscentral.com/admside/js/CPS_integrations/Shopify/vendor_product_warranty_shopify_5038.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "{{ product.title | escape }}",
+  "image": [
+    "{{ product.featured_image | img_url: 'grande' | prepend: 'https:' }}"
+  ],
+  "description": "{{ product.description | strip_html | escape }}",
+  "sku": "{{ product.selected_or_first_available_variant.sku }}",
+  "brand": {
+    "@type": "Brand",
+    "name": "{{ product.vendor | default: shop.name }}"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "{{ shop.url }}{{ product.url }}",
+    "priceCurrency": "{{ shop.currency }}",
+    "price": "{{ product.price | money_without_currency | remove: ',' }}",
+    "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}",
+    "seller": {
+      "@type": "Organization",
+      "name": "{{ shop.name }}"
+    }
+  }
+}
+</script>
+
+<script>
+(function() {
+  function loadStampedReviews() {
+    const apiUrl = `https://stamped.io/api/widget/reviews?productId={{ product.id }}&storeUrl={{ shop.permanent_domain }}&take=10`;
+    
+    fetch(apiUrl)
+      .then(response => response.json())
+      .then(data => {
+        if (data && data.data && data.data.length > 0) {
+          createReviewSchema(data);
+        } else {
+          setTimeout(checkStampedWidget, 2000);
+        }
+      })
+      .catch(error => {
+        setTimeout(checkStampedWidget, 2000);
+      });
+  }
+
+  function createReviewSchema(stampedData) {
+    const reviews = stampedData.data || [];
+    const summary = stampedData.summary || {};
+    
+    if (reviews.length === 0) return;
+
+    const reviewSchema = {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": "{{ product.title | escape }}",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": summary.averageRating || summary.average_rating || 4.5,
+        "reviewCount": summary.reviewsCount || summary.total_reviews || reviews.length,
+        "bestRating": 5,
+        "worstRating": 1
+      },
+      "review": reviews.slice(0, 5).map(review => ({
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": review.reviewRating || review.rating || 5,
+          "bestRating": 5,
+          "worstRating": 1
+        },
+        "author": {
+          "@type": "Person",
+          "name": review.reviewerName || review.author || "Verified Customer"
+        },
+        "reviewBody": review.reviewMessage || review.review_content || review.content || "Great product!",
+        "datePublished": review.createdAt || review.created_at || new Date().toISOString()
+      }))
+    };
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(reviewSchema, null, 2);
+    document.head.appendChild(script);
+  }
+
+  function checkStampedWidget() {
+    const stampedContainer = document.querySelector('[data-stamped-product-reviews]') || 
+                           document.querySelector('.stamped-reviews') ||
+                           document.querySelector('#stamped-reviews-widget');
+    
+    if (stampedContainer) {
+      const reviewElements = stampedContainer.querySelectorAll('.stamped-review');
+      if (reviewElements.length > 0) {
+        extractReviewsFromDOM(reviewElements);
+      }
+    }
+  }
+
+  function extractReviewsFromDOM(reviewElements) {
+    const reviews = [];
+    let totalRating = 0;
+    
+    reviewElements.forEach((element, index) => {
+      if (index >= 5) return;
+      
+      const rating = element.querySelector('[data-rating]')?.getAttribute('data-rating') || 5;
+      const author = element.querySelector('.stamped-review-author')?.textContent || "Customer";
+      const content = element.querySelector('.stamped-review-content')?.textContent || "Good product";
+      const date = element.querySelector('.stamped-review-date')?.getAttribute('datetime') || new Date().toISOString();
+      
+      totalRating += parseInt(rating);
+      
+      reviews.push({
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": parseInt(rating),
+          "bestRating": 5
+        },
+        "author": {
+          "@type": "Person",
+          "name": author.trim()
+        },
+        "reviewBody": content.trim(),
+        "datePublished": date
+      });
+    });
+
+    if (reviews.length > 0) {
+      const avgRating = (totalRating / reviews.length).toFixed(1);
+      
+      const reviewSchema = {
+        "@context": "https://schema.org/",
+        "@type": "Product", 
+        "name": "{{ product.title | escape }}",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": avgRating,
+          "reviewCount": reviews.length
+        },
+        "review": reviews
+      };
+
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify(reviewSchema, null, 2);
+      document.head.appendChild(script);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadStampedReviews);
+  } else {
+    loadStampedReviews();
+  }
+})();
+</script>
+
+<script>
+document.addEventListener('click', function(e) {
+  const select = document.querySelector('.cps_warranty');
+
+  if (!select) return; // якщо елементу ще немає — виходимо
+
+  // Якщо натиснули саме на select — перемикаємо клас
+  if (e.target === select) {
+    select.classList.toggle('open');
+  } else {
+    // Якщо натиснули поза select — прибрати клас
+    select.classList.remove('open');
+  }
+});
+</script>

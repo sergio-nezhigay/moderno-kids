@@ -5,9 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "shopify theme dev --store=moderno-kids.myshopify.com --theme 126671618128",
-    "push": "shopify theme push --store=moderno-kids.myshopify.com --theme 126671618128",
-    "pull": "shopify theme pull --store=moderno-kids.myshopify.com --theme 126671618128"
+    "dev": "shopify theme dev --store=moderno-kids.myshopify.com --theme 128327581776",
+    "push": "shopify theme push --store=moderno-kids.myshopify.com --theme 128327581776",
+    "pull": "shopify theme pull --store=moderno-kids.myshopify.com --theme 128327581776"
   },
   "keywords": [],
   "author": "",

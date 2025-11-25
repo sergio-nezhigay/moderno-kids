@@ -1,0 +1,150 @@
+{%- style -%}
+@media screen and (min-width: 1150px) {
+    .main-title-about-us h1{
+        line-height: 1.4;
+    }
+}
+.main-title-about-us h1{
+    text-align: center;
+    font-size: var(--text-h2);
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-font-weight);
+    font-style: var(--heading-font-style);
+    letter-spacing: var(--heading-letter-spacing);
+    text-transform: var(--heading-text-transform);
+    overflow-wrap: anywhere;
+}
+.main-container-about-us{
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 20px 0;
+}
+.main-text-about p:last-child{
+    margin-bottom: 0;
+}
+.main-text-about p:first-child {
+    margin-top: 0;
+}
+.main-text-about p{
+    margin: 14px 0;
+}
+.main-image-about{
+    height: auto;
+    object-fit: cover;
+}
+.main-text-about,
+.main-image-about{
+    width: 48%;
+}
+.main-container-about-us.main-container-right-about{
+    flex-direction: row-reverse;
+}
+@media(max-width: 1439px){
+    .main-image-about{
+        height: 400px;
+    }
+    .main-container-about-us{
+        align-items: center;
+    }
+}
+@media(max-width: 1023px){
+    .main-container-about-us.main-container-right-about,
+    .main-container-about-us{
+        flex-direction: column;
+        gap: 30px;
+    }
+    .main-text-about, .main-image-about{
+        width: 80%;
+    }
+}
+@media(max-width: 767px){
+    .main-image-about{
+        height: auto;
+    }
+    .main-text-about p{
+        font-size: 13px;
+    }
+    .main-text-about, .main-image-about{
+        width: 95%;
+    }
+}
+.main-section-about-us{
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+{%- endstyle -%}
+
+<section class="main-section-about-us">
+    {% if section.settings.main_title != blank %}
+        <div class="main-title-about-us">{{ section.settings.main_title }}</div>
+    {% endif %}
+    <div class="main-container-about-us {% if section.settings.image_alignment == "right" %}main-container-right-about{% endif %}">
+        {% if section.settings.main_image != blank %}
+            {{ section.settings.main_image | image_url: width: section.settings.main_image.width | image_tag: class: "main-image-about"  }}
+        {% endif %}
+        
+        {% if section.settings.main_text != blank %}
+            <span class="main-text-about">{{ section.settings.main_text }}</span>
+        {% endif %}
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "About us",
+    "settings": [
+        {
+            "type": "richtext",
+            "id": "main_title",
+            "label": "Title"
+        },
+        {
+            "type": "image_picker",
+            "id": "main_image",
+            "label": "Image"
+        },
+        {
+            "type": "richtext",
+            "id": "main_text",
+            "label": "Text"
+        },
+        {
+            "type": "select",
+            "id": "image_alignment",
+            "label": "Image",
+            "options": [
+                { "value": "left", "label": "Left" },
+                { "value": "right", "label": "Right" }
+            ],
+            "default": "left"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Padding top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Padding bottom",
+            "default": 36
+        }
+    ],
+    "presets": [
+        {
+            "name": "About us"
+        }
+    ]
+}
+{% endschema %}

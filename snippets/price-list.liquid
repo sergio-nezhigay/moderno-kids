@@ -14,42 +14,44 @@ Supported variables
 * line_item: if provided, then the price from this line item are rendered (used on cart or order)
 * hide_unit_price: if set to true unit prices are hidden (mostly useful for size constrained elements)
 * context: can be "product", "line_item" or "card". This controls how the prices are displayed (using the correct sizes)
-* show_free_shipping: if set to true shows "+ FREE SHIPPING" text (default: true)
 {%- endcomment -%}
+
 <style>
-  .free-shipping-text {
-    color: #e32c2b;
-  }
+.discount-percent{
+  color: rgb(var(--on-sale-text));
+}
+compare-at-price.main-collections-price-discount{
+  display: flex;
+  text-decoration: none;
+  gap: 8px
+}
+.main-compare-at-price-collectoins{
+  text-decoration: line-through;
+}
 </style>
 {%- liquid
-  if show_free_shipping == blank
-    assign show_free_shipping = true
-  endif
-
   case context
     when 'card' or 'line_item'
       assign base_text_class = ''
 
       if settings.product_card_text_font == 'heading'
-        assign base_text_class = 'h6 '
+        assign base_text_class = ''
       endif
 
       assign regular_price_classes = base_text_class | append: 'text-subdued'
       assign on_sale_price_classes = base_text_class | append: 'text-on-sale'
       assign compare_at_price_classes = base_text_class | append: 'text-subdued line-through'
       assign unit_price_classes = base_text_class | append: 'text-subdued'
-      assign free_shipping_classes = base_text_class | append: 'free-shipping-text'
 
     when 'product'
       assign regular_price_classes = base_text_class | append: 'h4 text-subdued'
       assign on_sale_price_classes = base_text_class | append: 'h4 text-on-sale'
       assign compare_at_price_classes = base_text_class | append: 'h5 text-subdued line-through'
-      assign unit_price_classes = base_text_class | append: 'h6 text-subdued'
-      assign free_shipping_classes = base_text_class | append: 'h5 free-shipping-text'
+      assign unit_price_classes = base_text_class | append: 'text-subdued'
   endcase
 -%}
 
-<price-list class="price-list {% if context == 'product' %}price-list--product{% endif %} price-list--inline">
+<price-list class="price-list {% if context == 'product' %}price-list--product{% endif %}">
   {%- if variant != blank -%}
     {%- comment -%}
     --------------------------------------------------------------------------------------------------------------------
@@ -77,11 +79,6 @@ Supported variables
         {%- endif -%}
       </compare-at-price>
     {%- endif -%}
-
-    {%- if show_free_shipping -%}
-      <free-shipping class="{{ free_shipping_classes }}">+ FREE SHIPPING</free-shipping>
-    {%- endif -%}
-
   {%- elsif line_item != blank -%}
     {%- comment -%}
     --------------------------------------------------------------------------------------------------------------------
@@ -109,11 +106,6 @@ Supported variables
         {%- endif -%}
       </compare-at-price>
     {%- endif -%}
-
-    {%- if show_free_shipping and context != 'line_item' -%}
-      <free-shipping class="{{ free_shipping_classes }}">+ FREE SHIPPING</free-shipping>
-    {%- endif -%}
-
   {%- elsif product != blank -%}
     {%- comment -%}
     --------------------------------------------------------------------------------------------------------------------
@@ -162,16 +154,22 @@ Supported variables
     {%- endif -%}
 
     {%- if variant.price < variant.compare_at_price -%}
-      <compare-at-price class="{{ compare_at_price_classes }}">
+      <compare-at-price class="main-collections-price-discount {{ compare_at_price_classes }}">
+        <div class="main-compare-at-price-collectoins">
         <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
         {{- variant_compare_at_price -}}
+        </div>
+        {% if product %}
+            <div class="product-prices product-prices-discount-container">
+                {% if product.compare_at_price > product.price %}
+                    {% assign discount = product.compare_at_price | minus: product.price %}
+                    {% assign discount_percent = discount | times: 100.0 | divided_by: product.compare_at_price %}
+                    <span class="badge badge--on-sale">{{ discount_percent | round }}% off</span>
+                {% endif %}
+            </div>
+        {% endif %}
       </compare-at-price>
     {%- endif -%}
-
-    {%- if show_free_shipping -%}
-      <free-shipping class="{{ free_shipping_classes }}">+ FREE SHIPPING</free-shipping>
-    {%- endif -%}
-
   {%- else -%}
     {%- comment -%}
     --------------------------------------------------------------------------------------------------------------------
@@ -188,11 +186,6 @@ Supported variables
         {{- 4999 | money -}}
       {%- endif -%}
     </sale-price>
-
-    {%- if show_free_shipping -%}
-      <free-shipping class="{{ free_shipping_classes }}">+ FREE SHIPPING</free-shipping>
-    {%- endif -%}
-
   {%- endif -%}
 
   {%- unless hide_unit_price -%}

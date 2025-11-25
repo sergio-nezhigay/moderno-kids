@@ -348,16 +348,127 @@
 
 /* Hide accordion on desktop */
 @media (min-width: 750px) {
-  .mobile-accordion {
+   .tab-nav {
+    padding-top: 6px;
+  }
+  
+  .product-tabs-component .tabs-component-content {
+    font-size: calc(var(--font-body-scale) * 1.3rem);
+    line-height: 1.4;
+  }
+  
+  .product-info-description {
+    margin-bottom: 15px;
+  }
+  
+  /* Hide desktop tabs on mobile */
+  .product-tab-navigation {
     display: none;
+  }
+  
+  .product-tabs-component {
+    display: none;
+  }
+  
+  /* Mobile Accordion Styles */
+  .mobile-accordion {
+    display: block;
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+  
+  .accordion-item {
+    border-bottom: 1px solid #e1e1e1;
+  }
+  
+  .accordion-item:first-child {
+    border-top: 1px solid #e1e1e1;
+  }
+  
+  .accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    cursor: pointer;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-size: calc(var(--font-body-scale) * 1.4rem);
+    font-weight: 600;
+    color: rgb(var(--color-foreground));
+    position: relative;
+  }
+  
+  .accordion-header:hover {
+    color: rgb(var(--color-foreground-alt));
+  }
+  
+  .accordion-header-content {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .accordion-header svg {
+    width: 20px;
+    height: 20px;
+    fill: rgba(var(--color-foreground), 0.6);
+  }
+  
+  .accordion-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+  }
+  
+  .accordion-icon::before {
+    content: "+";
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1;
+  }
+  
+  .accordion-item.is-open .accordion-icon {
+    transform: rotate(45deg);
+  }
+  
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0;
+  }
+  
+  .accordion-item.is-open .accordion-content {
+    max-height: none;
+    padding-bottom: 20px;
+  }
+  
+  .accordion-content-inner {
+    font-size: calc(var(--font-body-scale) * 1.3rem);
+    line-height: 1.5;
+    color: rgb(var(--color-foreground-alt));
+  }
+  
+  .accordion-content-inner .rte p {
+    margin-bottom: 1rem;
+  }
+  
+  .accordion-content-inner .rte p:last-child {
+    margin-bottom: 0;
   }
 }
 </style>
 
 {% assign section_id = section.id %}
-<div class="product-info-description container">
+<div id='product-info-description' class="product-info-description container">
     <div class="product-info-description-content">
-      <tabs-navigation for="TabComponent-{{ section_id }}" class="product-tab-navigation">
+      {% comment %} <tabs-navigation for="TabComponent-{{ section_id }}" class="product-tab-navigation">
         <div class="tab-nav-wrap">
           <div class="tab-nav">
             {% for block in section.blocks %}
@@ -388,13 +499,13 @@
             </div>
           {% endif %}
         {% endfor %}
-      </tabs-component>
+      </tabs-component> {% endcomment %}
 
       <!-- Mobile Accordion -->
       <div class="mobile-accordion">
         {% for block in section.blocks %}
           {% if block.type == 'tab' %}
-            <div class="accordion-item" data-handle="{{ section_id }}-{{ block.id }}">
+            <div class="accordion-item {% if forloop.first %}is-open{% endif %}" data-handle="{{ section_id }}-{{ block.id }}">
               <button class="accordion-header" type="button" aria-expanded="false">
                 <div class="accordion-header-content">
                   {% if block.settings.icon != blank %}
@@ -406,7 +517,10 @@
               </button>
               <div class="accordion-content">
                 <div class="accordion-content-inner">
-                  {% if block.settings.content != blank %}
+                  {% if block.settings.page != blank %}
+                    {% assign current_page = pages[block.settings.page] %}
+                    <div>{{ current_page.content }}</div>
+                  {% elsif block.settings.content != blank %}
                     <div class="rte">
                       {{ block.settings.content }}
                     </div>
@@ -422,7 +536,7 @@
     </div>
   </div>
 
-<script>
+{% comment %} <script>
   class TabsNavigation extends HTMLElement {
     constructor() {
       super();
@@ -501,6 +615,63 @@
 
   customElements.define('tabs-navigation', TabsNavigation);
   customElements.define('tabs-component', TabsComponent);
+</script> {% endcomment %}
+<style>
+.accordion-content {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+}
+
+.accordion-item.is-open .accordion-content {
+  opacity: 1;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const accordions = document.querySelectorAll('.accordion-item');
+
+  accordions.forEach(item => {
+    const header = item.querySelector('.accordion-header');
+    const content = item.querySelector('.accordion-content');
+
+    const openAccordion = () => {
+      item.classList.add('is-open');
+      header.setAttribute('aria-expanded', 'true');
+      content.style.maxHeight = content.scrollHeight + 'px';
+      content.style.opacity = '1';
+    };
+
+    const closeAccordion = () => {
+      item.classList.remove('is-open');
+      header.setAttribute('aria-expanded', 'false');
+      content.style.maxHeight = '0';
+      content.style.opacity = '0';
+    };
+
+    header.addEventListener('click', () => {
+      const isOpen = item.classList.contains('is-open');
+
+      accordions.forEach(acc => {
+        const accContent = acc.querySelector('.accordion-content');
+        acc.classList.remove('is-open');
+        acc.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
+        accContent.style.maxHeight = '0';
+        accContent.style.opacity = '0';
+      });
+
+      if (!isOpen) openAccordion();
+    });
+
+    if (item.classList.contains('is-open')) {
+      content.style.maxHeight = content.scrollHeight + 'px';
+      content.style.opacity = '1';
+      header.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
 </script>
 
 {% schema %}
@@ -519,6 +690,12 @@
       "type": "tab",
       "name": "Tab",
       "settings": [
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Page",
+          "info": "The title and content of the page will be used for the tab"
+        },
         {
           "type": "text",
           "id": "title",

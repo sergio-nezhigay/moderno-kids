@@ -1,0 +1,53 @@
+
+{%- style -%}
+.main-question-product{
+    --distance-to-bleed: max(var(--container-gutter), 50% - var(--container-max-width) / 2);
+    margin-inline-start: max(var(--container-gutter), 50% - var(--container-max-width) / 2);
+    margin-inline-end: max(var(--container-gutter), 50% - var(--container-max-width) / 2);
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+{%- endstyle -%}
+
+<section class="main-question-product">
+    <div 
+        id="simp_sqa_widget_content"
+        data-product-id="{{ product.id }}"
+        data-product-handle="{{ product.handle }}">
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Question product",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+        "name": "Question product"
+    }
+  ]
+}
+{% endschema %}

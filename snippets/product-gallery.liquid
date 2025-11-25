@@ -59,6 +59,46 @@ Supported variables
       }
     {%- endif -%}
   }
+  @media(min-width: 1000px){
+    button.main-next-button-product-gallery{
+      right: 18px;
+    }
+    button.main-prev-button-product-gallery{
+      left: 18px;
+    }
+  }
+  .main-next-button-product-gallery{
+    position: absolute;
+    top: 50%;
+    background: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    right: 0;
+  }
+  .main-prev-button-product-gallery{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    left: 0;
+    z-index: 99;
+  }
+  @media (max-width: 767px){
+    .product-gallery__image-list{
+      position: relative;
+    }
+  }
 </style>
 
 {%- comment -%}
@@ -110,14 +150,14 @@ only way to do it on Shopify right now.
     {%- endcomment -%}
 
     <div class="{% if mobile_controls == 'arrows' %}product-gallery__carousel-with-arrows{% else %}contents{% endif %}">
-      {%- if mobile_controls == 'arrows' -%}
+      {% comment %} {%- if mobile_controls == 'arrows' -%} {% endcomment %}
         <carousel-prev-button aria-controls="{{ product_gallery_carousel_id }}" class="contents">
-          <button type="button" class="tap-area sm:hidden">
+          <button type="button" class="tap-area sm:hidden main-prev-button-product-gallery">
             <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
             {%- render 'icon' with 'arrow-left', direction_aware: true -%}
           </button>
         </carousel-prev-button>
-      {%- endif -%}
+      {% comment %} {%- endif -%} {% endcomment %}
 
       <scroll-carousel adaptive-height id="{{ product_gallery_carousel_id }}" class="product-gallery__carousel scroll-area {% unless mobile_controls == 'arrows' %}full-bleed md:unbleed{% endunless %}" role="region">
         {%- if product != blank -%}
@@ -173,14 +213,14 @@ only way to do it on Shopify right now.
         {%- endif -%}
       </scroll-carousel>
 
-      {%- if mobile_controls == 'arrows' -%}
+      {% comment %} {%- if mobile_controls == 'arrows' -%} {% endcomment %}
         <carousel-next-button aria-controls="{{ product_gallery_carousel_id }}" class="contents">
-          <button type="button" class="tap-area sm:hidden">
+          <button type="button" class="tap-area sm:hidden main-next-button-product-gallery">
             <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
             {%- render 'icon' with 'arrow-right', direction_aware: true -%}
           </button>
         </carousel-next-button>
-      {%- endif -%}
+      {% comment %} {%- endif -%} {% endcomment %}
     </div>
 
     {%- comment -%}

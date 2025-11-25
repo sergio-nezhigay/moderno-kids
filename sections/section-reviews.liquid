@@ -1,0 +1,222 @@
+{{ 'section-riviews.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}    
+.main-section-reviews{
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+{%- endstyle -%}
+
+<section class="main-section-reviews ">
+  {% if section.settings.main_title_review != blank %}
+      <h3 class="reviews-heading container h2">{{ section.settings.main_title_review }}</h3>
+  {% endif %}
+  
+  <section class="main-top-container-reviews container">
+    <div class="rating-number">
+      {{ section.settings.font_size }}/5
+    </div>
+    {% render 'rating', section: section.settings %}
+    <p class="reviews-count">
+      {{ section.settings.number_reviews_text }}
+    </p>
+  </section>
+
+  <section class="reviews-list container">
+    {% for block in section.blocks %}
+      <article class="review-item" itemscope>
+        <div class="container-top-reviews-product">
+          <div class="main-container-info-reviews">
+            <div>
+              {% if block.settings.main_image != blank %}
+                {{ block.settings.main_image | image_url: width: block.settings.main_image.width | image_tag: alt: "Image", loading: "lazy", class: "main-image-review-product"  }}
+              {% elsif block.settings.main_name_review != blank %}
+                {% assign words = block.settings.main_name_review | split: ' ' %}
+                <div class="main-image-review-name">
+                  {{ words[0] | slice: 0, 1 }}{{ words[1] | slice: 0, 1 }}
+                </div>
+              {% endif %} 
+            </div>
+            <div>
+              <div class="container-fullName-revies">{{ block.settings.main_name_review }}</div>
+              <div class="review-date">{{ block.settings.event_date }}</div>
+            </div>
+          </div>
+          <div class="main-rainting-review">
+            {% render 'rating', section: block.settings %}
+          </div>
+        </div>
+        <h2 class="main-title-review-product">{{ block.settings.main_title }}</h2>
+        <p class="review-description">
+          {{ block.settings.main_description_review }}
+        </p>
+        {% if block.settings.show_verified %}
+          <div class="main-verified-review-product">✓ Verified Purchase</div>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </section>
+</section>
+
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+  />
+  
+  <div class="swiper main-swiper-review-mob">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+      <article class="review-item swiper-slide" itemscope>
+        <div class="container-top-reviews-product">
+          <div class="main-container-info-reviews">
+            <div>
+              {% if block.settings.main_image != blank %}
+                {{ block.settings.main_image | image_url: width: block.settings.main_image.width | image_tag: alt: "Image", loading: "lazy", class: "main-image-review-product"  }}
+              {% elsif block.settings.main_name_review != blank %}
+                {% assign words = block.settings.main_name_review | split: ' ' %}
+                <div class="main-image-review-name">
+                  {{ words[0] | slice: 0, 1 }}{{ words[1] | slice: 0, 1 }}
+                </div>
+              {% endif %} 
+            </div>
+            <div>
+              <div class="container-fullName-revies">{{ block.settings.main_name_review }}</div>
+              <div class="review-date">{{ block.settings.event_date }}</div>
+            </div>
+          </div>
+          <div class="main-rainting-review">
+            {% render 'rating', section: block.settings %}
+          </div>
+        </div>
+        <h2 class="main-title-review-product">{{ block.settings.main_title }}</h2>
+        <p class="review-description">
+          {{ block.settings.main_description_review }}
+        </p>
+        {% if block.settings.show_verified %}
+          <div class="main-verified-review-product">✓ Verified Purchase</div>
+        {% endif %}
+      </article>
+    {% endfor %}
+    
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    const swiper = new Swiper('.swiper', {
+      spaceBetween: 15,
+      slidesPerView: 1.2,
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+    });
+  </script>
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "main_title_review",
+      "label": "Title"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Ratings reviews",
+      "default": 1
+    },
+    {
+      "type": "text",
+      "id": "number_reviews_text",
+      "label": "Number of reviews",
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "Review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "event_date",
+          "label": "Date",
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "unit": "px",
+          "label": "Ratings",
+          "default": 1
+        },
+        {
+          "type": "image_picker",
+          "id": "main_image",
+          "label": "Image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "main_title",
+          "label": "Title",
+        },
+        {
+          "type": "inline_richtext",
+          "id": "main_description_review",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "main_name_review",
+          "label": "Full name"
+        },
+        {
+          "type": "text",
+          "id": "main_text_riview",
+          "label": "Text",
+        },
+        {
+          "type": "checkbox",
+          "id": "show_verified",
+          "label": "Verified",
+          "default": false
+        },
+      ]
+    }
+  ],
+  "presets": [
+    {
+        "name": "Reviews"
+    },
+  ]
+}
+{% endschema %}

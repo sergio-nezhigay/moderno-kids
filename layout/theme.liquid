@@ -2,16 +2,6 @@
 
 <html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
   <head>
-    <link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-  integrity="sha512-pY1…<скорочено>…==" 
-  crossorigin="anonymous"
-  referrerpolicy="no-referrer"
->
- <link 
-  href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" 
-  rel="stylesheet">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0">
 
@@ -79,15 +69,7 @@
     endif
   %}
 
-<body
-  class="
-    {{ features_class }}
-    {% if settings.catalog_mode %}catalog-mode{% endif %}
-    {% if settings.catalog_mode and settings.hide_all_prices %}hide-prices{% endif %}
-    color-scheme color-scheme--{{ settings.default_color_scheme.id }}
-  "
->
-
+  <body class="{{ features_class }} color-scheme color-scheme--{{ settings.default_color_scheme.id }}">
     {%- render 'shadow-dom-templates' -%}
 
     <loading-bar class="loading-bar" aria-hidden="true"></loading-bar>
@@ -117,5 +99,50 @@
         {%- sections 'footer-group' -%}
       {%- endif -%}
     </main>
+    {% if template == 'cps' %}
+      <script>
+        window.location.href = "/";
+      </script>
+    {% endif %}
   </body>
+  <script>
+    (function () {
+  const requiredParam = 'filter.v.availability=1';
+  const currentUrl = window.location.href;
+
+  // Перевіряємо, чи ми на сторінці будь-якої колекції
+  const isCollectionPage = currentUrl.includes('/collections/');
+  const hasAvailabilityParam = currentUrl.includes(requiredParam);
+
+  if (isCollectionPage && !hasAvailabilityParam) {
+    const url = new URL(currentUrl);
+
+    // Додаємо параметр, зберігаючи інші
+    url.searchParams.set('filter.v.availability', '1');
+
+    // Перенаправляємо
+    window.location.replace(url.toString());
+  }
+})();
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+  const links = document.querySelectorAll('a[href*="/collections/"]');
+
+  links.forEach(link => {
+    try {
+      const url = new URL(link.href, window.location.origin);
+
+      // Перевірка: чи це колекція
+      if (url.pathname.startsWith('/collections/')) {
+        // Додаємо або оновлюємо параметр
+        url.searchParams.set('filter.v.availability', '1');
+        link.href = url.toString();
+      }
+    } catch (e) {
+      // Ігноруємо невалідні URL
+    }
+  });
+});
+</script>
 </html>

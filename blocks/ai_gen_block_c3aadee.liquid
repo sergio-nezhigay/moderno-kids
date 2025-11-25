@@ -1,0 +1,578 @@
+{% doc %}
+  @prompt
+    Animated collection callout, similar to theme Motion, make it full width
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-collection-callout-{{ ai_gen_id }} {
+    position: relative;
+    overflow: hidden;
+    border-radius: {{ block.settings.border_radius }}px;
+    height: {{ block.settings.height }}px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+  }
+
+  .ai-collection-callout-{{ ai_gen_id }}:hover {
+    transform: scale({{ block.settings.hover_scale | divided_by: 100.0 }});
+  }
+
+  .ai-collection-callout-image-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .ai-collection-callout-{{ ai_gen_id }}:hover .ai-collection-callout-image-{{ ai_gen_id }} {
+    transform: scale({{ block.settings.image_zoom_scale | divided_by: 100.0 }});
+  }
+
+  .ai-collection-callout-overlay-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      {{ block.settings.overlay_direction }}deg,
+      {{ block.settings.overlay_color_start }} {{ block.settings.overlay_start_position }}%,
+      {{ block.settings.overlay_color_end }} {{ block.settings.overlay_end_position }}%
+    );
+    transition: opacity 0.4s ease;
+  }
+
+  .ai-collection-callout-{{ ai_gen_id }}:hover .ai-collection-callout-overlay-{{ ai_gen_id }} {
+    opacity: {{ block.settings.overlay_hover_opacity | divided_by: 100.0 }};
+  }
+
+  .ai-collection-callout-content-{{ ai_gen_id }} {
+    position: relative;
+    z-index: 2;
+    text-align: {{ block.settings.text_alignment }};
+    padding: 40px;
+    max-width: 1200px;
+    width: 100%;
+    transform: translateY({{ block.settings.content_initial_offset }}px);
+    transition: transform 0.5s ease;
+  }
+
+  .ai-collection-callout-{{ ai_gen_id }}:hover .ai-collection-callout-content-{{ ai_gen_id }} {
+    transform: translateY(0);
+  }
+
+  .ai-collection-callout-title-{{ ai_gen_id }} {
+    font-family: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }};
+    font-weight: {{ settings.heading_font.weight }};
+    font-style: {{ settings.heading_font.style }};
+    color: {{ block.settings.title_color }};
+    font-size: {{ block.settings.title_size }}px;
+    margin: 0 0 16px;
+    text-transform: {{ settings.heading_text_transform }};
+    letter-spacing: {{ settings.heading_letter_spacing | divided_by: 100.0 }}em;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: ai-collection-callout-fade-in-{{ ai_gen_id }} 0.8s ease forwards;
+    animation-delay: 0.2s;
+  }
+
+  .ai-collection-callout-description-{{ ai_gen_id }} {
+    font-family: {{ settings.text_font.family }}, {{ settings.text_font.fallback_families }};
+    font-weight: {{ settings.text_font.weight }};
+    font-style: {{ settings.text_font.style }};
+    color: {{ block.settings.description_color }};
+    font-size: {{ block.settings.description_size }}px;
+    line-height: 1.5;
+    margin: 0 0 24px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: ai-collection-callout-fade-in-{{ ai_gen_id }} 0.8s ease forwards;
+    animation-delay: 0.4s;
+  }
+
+  .ai-collection-callout-button-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background-color: {{ block.settings.button_background }};
+    color: {{ block.settings.button_text_color }};
+    text-decoration: none;
+    border-radius: {{ settings.button_border_radius }}px;
+    font-family: {% if settings.button_text_font == 'heading' %}{{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }}{% else %}{{ settings.text_font.family }}, {{ settings.text_font.fallback_families }}{% endif %};
+    font-weight: {% if settings.button_text_font == 'heading' %}{{ settings.heading_font.weight }}{% else %}{{ settings.text_font.weight }}{% endif %};
+    font-size: {{ block.settings.button_size }}px;
+    text-transform: {{ settings.button_text_transform }};
+    letter-spacing: {{ settings.button_letter_spacing | divided_by: 100.0 }}em;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: ai-collection-callout-fade-in-{{ ai_gen_id }} 0.8s ease forwards;
+    animation-delay: 0.6s;
+  }
+
+  .ai-collection-callout-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_background }};
+    color: {{ block.settings.button_hover_text_color }};
+    transform: translateY(-2px);
+  }
+
+  .ai-collection-callout-button-icon-{{ ai_gen_id }} {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s ease;
+  }
+
+  .ai-collection-callout-button-{{ ai_gen_id }}:hover .ai-collection-callout-button-icon-{{ ai_gen_id }} {
+    transform: translateX(4px);
+  }
+
+  .ai-collection-callout-placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-collection-callout-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 200px;
+    max-height: 200px;
+    opacity: 0.3;
+  }
+
+  .ai-collection-callout-empty-state-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 4px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  @keyframes ai-collection-callout-fade-in-{{ ai_gen_id }} {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-collection-callout-{{ ai_gen_id }} {
+      height: {{ block.settings.height_mobile }}px;
+    }
+
+    .ai-collection-callout-content-{{ ai_gen_id }} {
+      padding: 24px;
+      max-width: 90%;
+    }
+
+    .ai-collection-callout-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.title_size | times: 0.8 }}px;
+    }
+
+    .ai-collection-callout-description-{{ ai_gen_id }} {
+      font-size: {{ block.settings.description_size | times: 0.9 }}px;
+    }
+
+    .ai-collection-callout-button-{{ ai_gen_id }} {
+      font-size: {{ block.settings.button_size | times: 0.9 }}px;
+      padding: 10px 20px;
+    }
+  }
+{% endstyle %}
+
+<collection-callout-{{ ai_gen_id }}
+  class="ai-collection-callout-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  {% if block.settings.collection_image %}
+    <img
+      src="{{ block.settings.collection_image | image_url: width: 2000 }}"
+      alt="{{ block.settings.collection_image.alt | escape }}"
+      class="ai-collection-callout-image-{{ ai_gen_id }}"
+      loading="lazy"
+      width="{{ block.settings.collection_image.width }}"
+      height="{{ block.settings.collection_image.height }}"
+    >
+  {% else %}
+    <div class="ai-collection-callout-placeholder-{{ ai_gen_id }}">
+      {{ 'collection-1' | placeholder_svg_tag }}
+      <div class="ai-collection-callout-empty-state-{{ ai_gen_id }}">
+        Add a collection image
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="ai-collection-callout-overlay-{{ ai_gen_id }}"></div>
+
+  <div class="ai-collection-callout-content-{{ ai_gen_id }}">
+    {% if block.settings.title != blank %}
+      <h2 class="ai-collection-callout-title-{{ ai_gen_id }}">{{ block.settings.title }}</h2>
+    {% endif %}
+
+    {% if block.settings.description != blank %}
+      <div class="ai-collection-callout-description-{{ ai_gen_id }}">{{ block.settings.description }}</div>
+    {% endif %}
+
+    {% if block.settings.button_text != blank %}
+      <a
+        href="{% if block.settings.collection %}{{ block.settings.collection.url }}{% else %}{{ block.settings.custom_link }}{% endif %}"
+        class="ai-collection-callout-button-{{ ai_gen_id }}"
+      >
+        {{ block.settings.button_text }}
+        <svg
+          class="ai-collection-callout-button-icon-{{ ai_gen_id }}"
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7,7 17,7 17,17"></polyline>
+        </svg>
+      </a>
+    {% endif %}
+  </div>
+</collection-callout-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class CollectionCallout{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.setupIntersectionObserver();
+        this.setupClickHandler();
+      }
+
+      setupIntersectionObserver() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.animationPlayState = 'running';
+            }
+          });
+        }, {
+          threshold: 0.1
+        });
+
+        observer.observe(this);
+      }
+
+      setupClickHandler() {
+        this.addEventListener('click', (event) => {
+          if (event.target.closest('.ai-collection-callout-button-{{ ai_gen_id }}')) {
+            return;
+          }
+
+          const link = this.querySelector('.ai-collection-callout-button-{{ ai_gen_id }}');
+          if (link) {
+            window.location.href = link.href;
+          }
+        });
+      }
+    }
+
+    customElements.define('collection-callout-{{ ai_gen_id }}', CollectionCallout{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Collection callout",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "url",
+      "id": "custom_link",
+      "label": "Custom link"
+    },
+    {
+      "type": "image_picker",
+      "id": "collection_image",
+      "label": "Collection image"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Discover our collection"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Explore our curated selection of premium products"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Shop now"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "min": 300,
+      "max": 800,
+      "step": 50,
+      "unit": "px",
+      "label": "Height on desktop",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "min": 200,
+      "max": 600,
+      "step": 50,
+      "unit": "px",
+      "label": "Height on mobile",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "range",
+      "id": "hover_scale",
+      "min": 100,
+      "max": 110,
+      "step": 1,
+      "label": "Hover scale",
+      "default": 102
+    },
+    {
+      "type": "range",
+      "id": "image_zoom_scale",
+      "min": 100,
+      "max": 130,
+      "step": 5,
+      "label": "Image zoom scale",
+      "default": 110
+    },
+    {
+      "type": "range",
+      "id": "content_initial_offset",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Content initial offset",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Overlay"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color_start",
+      "label": "Overlay start color",
+      "default": "rgba(0,0,0,0.3)"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color_end",
+      "label": "Overlay end color",
+      "default": "rgba(0,0,0,0.1)"
+    },
+    {
+      "type": "range",
+      "id": "overlay_direction",
+      "min": 0,
+      "max": 360,
+      "step": 45,
+      "unit": "deg",
+      "label": "Overlay direction",
+      "default": 180
+    },
+    {
+      "type": "range",
+      "id": "overlay_start_position",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "label": "Overlay start position",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "overlay_end_position",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "label": "Overlay end position",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "overlay_hover_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "label": "Overlay hover opacity",
+      "default": 70
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Title size",
+      "default": 48
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 12,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Description size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background",
+      "label": "Button hover background",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Button hover text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Button text size",
+      "default": 14
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection callout"
+    }
+  ]
+}
+{% endschema %}

@@ -2,7 +2,6 @@
 ----------------------------------------------------------------------------------------------------------------------
 VARIANT INVENTORY COMPONENT
 ----------------------------------------------------------------------------------------------------------------------
-
 This component is used to display the inventory of a given variant
 
 ********************************************
@@ -15,6 +14,54 @@ Supported variables
 * show_progress_bar: if true, a progress bar is added
 * progress_bar_max_value: the value used as a max value to calculate the progress advancement
 {%- endcomment -%}
+
+<style>
+.status-dot {
+  width: 5px;
+  height: 5px;
+  background-color: #facc15; 
+  border-radius: 50%;
+}
+
+.container-status-dot span{
+  font-style: normal;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.container-status-dot{
+  color: #a68608;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  background-color: #d8f3dc;
+}
+.container-status-dot.conatiner-limited{
+  background-color: #fff6cc;
+  border-radius: 26px;
+  padding: 2px 16px;
+}
+.container-status-dot.container-stock{
+  color: #2d6a4f;
+  border-radius: 26px;
+  padding: 2px 16px;
+}
+.container-status-dot.container-stock .status-dot{
+  background-color: #2d6a4f;
+}
+.container-status-dot.out-of-stock {
+  background-color: #ffcccc;
+  color: #ff0000;
+  border-radius: 26px;
+  padding: 2px 16px;
+}
+.main-container-inventory-product{
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+</style>
 
 {%- capture inventory_for_variant -%}
   {%- if variant -%}
@@ -74,11 +121,38 @@ Supported variables
 {%- endcapture -%}
 
 {%- if inventory_for_variant != blank -%}
-  <variant-inventory class="inventory text-{{ inventory_status }}">
-    {{- inventory_for_variant -}}
+  <div class="main-container-inventory-product">
+    <variant-inventory class="inventory text-{{ inventory_status }}">
 
-    {%- if show_progress_bar -%}
-      <progress-bar class="progress-bar" animate-on-scroll aria-valuenow="{{ inventory_quantity }}" aria-valuemax="{{ progress_bar_max_value | default: 50 }}"></progress-bar>
-    {%- endif -%}
-  </variant-inventory>
+      {%- if inventory_quantity <= 0 -%}
+        <div class="container-status-dot out-of-stock">
+          <div class="status-dot"></div><span>Out of Stock</span>
+        </div>
+      {%- elsif inventory_quantity <= 10 -%}
+        <div class="container-status-dot conatiner-limited">
+          <div class="status-dot"></div><span>Limited stock</span>
+          {%- if show_in_stock_quantity -%}
+            <span class="inventory-quantity">({{ inventory_quantity }} remaining)</span>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <div class="container-status-dot container-stock">
+          <div class="status-dot"></div><span>In stock</span>
+        </div>
+      {%- endif -%}
+
+      {% comment %} {%- if show_progress_bar and inventory_quantity > 10  -%} {% endcomment %}
+        {% comment %} <progress-bar class="progress-bar" animate-on-scroll aria-valuenow="{{ inventory_quantity }}" aria-valuemax="{{ progress_bar_max_value | default: 50 }}"></progress-bar> {% endcomment %}
+      {% comment %} {%- endif -%} {% endcomment %}
+    </variant-inventory>
+    {% if block.settings.show_sku  %}
+      <div>
+        {% if product.selected_or_first_available_variant.sku != blank %}
+          <variant-sku class="variant-sku text-sm text-subdued">
+            {{- 'product.general.sku' | t }} {{ product.selected_or_first_available_variant.sku -}}
+          </variant-sku>
+        {%- endif -%}
+      </div>
+    {% endif %}
+  </div>
 {%- endif -%}

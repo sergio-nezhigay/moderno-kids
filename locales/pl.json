@@ -398,6 +398,10 @@
       "one_result": "Dla podanego adresu dostępna jest jedna metoda dostawy:",
       "multiple_results": "Dla podanego adresu dostępne są poniższe metoda dostawy:",
       "error": "Wystąpił co najmniej jeden błąd podczas pobierania metod dostawy:"
+    },
+    "discount": {
+      "label": "Kod rabatowy",
+      "error": "Wprowadź poprawny kod rabatowy"
     }
   },
   "404": {

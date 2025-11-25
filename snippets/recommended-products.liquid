@@ -1,0 +1,119 @@
+<style>
+.container-image-recommended{
+    width: 84px;
+    display: block;
+}
+.main_image_recommended{
+    width: 100%
+}
+.main-container-recommended-product .recommended-option{
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: 20px;
+    align-items: center;
+}
+.product-description{
+    max-height: 50px;
+    overflow: hidden;
+}
+.main-recommended-products{
+    display: grid;
+    gap: 20px;
+}
+.main-container-recommended-products{
+    max-width: 600px;
+    {% comment %} margin: 0 auto; {% endcomment %}
+    padding-top: {{ block.settings.padding_top }}px;
+    padding-bottom: {{ block.settings.padding_bottom }}px;
+}
+.main-title-recomended{
+    font-size: 18px;
+    padding-bottom: 20px;
+}
+.recommended-checkbox {
+    width: 20px;
+    height: 20px;
+}
+.recommended-info h4:hover {
+    text-decoration: underline;
+}
+</style>
+
+{% if product.metafields.custom.add_on_products.value %}
+    <div class="main-container-recommended-products">
+        {% if block.settings.main_title != blank %}
+            <div class="main-title-recomended">{{ block.settings.main_title }}</div>
+        {% endif %}
+        <div class="main-recommended-products">
+            {% for product in product.metafields.custom.add_on_products.value %}
+                <div class="main-container-recommended-product">
+                    <label class="recommended-option">
+                        <input 
+                            type="checkbox" 
+                            name="add_on_products[]" 
+                            value="{{ product.variants.first.id }}"
+                            class="recommended-checkbox"
+                        >
+
+                        <div class="container-image-recommended">
+                            <a href="{{ product.url }}">
+                                {{ product.featured_image | image_url: width: product.featured_image.width | image_tag: class: "main_image_recommended" }}
+                            </a>
+                        </div>
+                        <div class="recommended-info">
+                            <h4>{{ product.title }}</h4>
+                            {% if product.compare_at_price > product.price %}
+                                <p class="product-price">
+                                    <span class="original-price" style="text-decoration: line-through; opacity: 0.6;">
+                                        {{ product.compare_at_price | money }}
+                                    </span>
+                                    <span class="discounted-price" style="color: red; margin-left: 8px;">
+                                        {{ product.price | money }}
+                                    </span>
+                                </p>
+                            {% else %}
+                                <p class="product-price">{{ product.price | money }}</p>
+                            {% endif %}
+                        </div>
+                    </label>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    {% comment %} let recommendedProducts = JSON.parse(localStorage.getItem('recommendedProducts')) || []; {% endcomment %}
+    localStorage.removeItem('recommendedProducts');
+    let recommendedProducts = [];
+    const checkboxes = document.querySelectorAll('.recommended-checkbox');
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', async (event) => {
+            const variantId = event.target.value;
+            
+            if (event.target.checked) {
+                // Add the variant to the recommended products list
+                recommendedProducts.push(variantId);
+                console.log("recommended products....", recommendedProducts)
+            } else {
+                // Remove the variant from the recommended products list
+                recommendedProducts = recommendedProducts.filter(id => id !== variantId);
+                console.log("recommended products 2....", recommendedProducts)
+            }
+            recommendedProducts = [...new Set(recommendedProducts)];
+            localStorage.setItem('recommendedProducts', JSON.stringify(recommendedProducts));
+        });
+    });
+{% comment %}     
+    function openCartDrawer() {
+        const cartLink = document.querySelector('a[href="/cart"][aria-controls="cart-drawer"]');
+        
+        if (cartLink) {
+            cartLink.click();
+        } else {
+            window.location.href = '/cart';
+        }
+    } {% endcomment %}
+});
+</script>

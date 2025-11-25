@@ -33,7 +33,9 @@
               {%- assign product = search.results | where: 'id', id | first -%}
 
               {%- if product != blank -%}
-                {%- render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: forloop.index, hide_product_information: section.settings.hide_product_information -%}
+                {%- unless product.template_suffix == 'cps' -%}
+                  {%- render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: forloop.index, hide_product_information: section.settings.hide_product_information -%}
+                {%- endunless -%}
               {%- endif -%}
             {%- endfor -%}
           {%- endcapture -%}
@@ -70,6 +72,118 @@
     </div>
   </div>
 </div>
+<script>
+function initVariantBlocks(container = document) {
+  // Контейнери для варіантів: звичайні і Recently Viewed
+  const containers = container.querySelectorAll('.container-variants-product-image');
+
+  containers.forEach(container => {
+    // Дозволяємо повторну ініціалізацію при ресайзі
+    if (!container.dataset.initialized) container.dataset.initialized = 'false';
+
+    const images = container.querySelectorAll('.main-color_image-container');
+    const containerWidth = container.clientWidth;
+    const blockWidth = 40;
+    const gap = 10;
+    const blocksPerRow = Math.floor((containerWidth + gap) / (blockWidth + gap));
+
+    // Показуємо/ховаємо блоки відповідно до ширини
+    images.forEach((img, index) => {
+      img.classList.toggle('hidden', index >= blocksPerRow - 1);
+    });
+
+    // Кнопка "показати ще"
+    let showMoreBtn = container.querySelector('.show-more-btn');
+    if (images.length > blocksPerRow) {
+      if (!showMoreBtn) {
+        showMoreBtn = document.createElement('button');
+        showMoreBtn.textContent = '+';
+        showMoreBtn.className = 'show-more-btn';
+        container.append(showMoreBtn);
+
+        showMoreBtn.addEventListener('click', () => {
+          container.querySelectorAll('.main-color_image-container.hidden').forEach(img => img.classList.remove('hidden'));
+          showMoreBtn.remove();
+        });
+      }
+    } else if (showMoreBtn) {
+      showMoreBtn.remove();
+    }
+
+    // Логіка кліку на блок
+    images.forEach(img => {
+      if (!img.dataset.clickAttached) {
+        img.dataset.clickAttached = 'true';
+        img.addEventListener('click', () => {
+          images.forEach(i => i.classList.remove('active'));
+          img.classList.add('active');
+
+          const variantWrapper = img.closest('div[data-image]');
+          const newImage = variantWrapper?.dataset.image;
+          const newSecondaryImage = variantWrapper?.dataset.secondaryImage;
+          const newTitle = variantWrapper?.dataset.title;
+          const newUrl = variantWrapper?.dataset.url;
+          const newVariantId = variantWrapper?.dataset.variantId;
+          const newHandle = variantWrapper?.dataset.handle;
+
+          const productCard = container.closest('.product-card');
+          const mainImage = productCard?.querySelector('.product-card__image--primary');
+          const secondaryImage = productCard?.querySelector('.product-card__image--secondary');
+          const productLink = productCard?.querySelector('.product-card__media');
+          const titleEl = productCard?.querySelector('.product-card__title');
+          const formInput = productCard?.querySelector('form input[name="id"]');
+          const quickBuyModal = productCard?.querySelector('quick-buy-modal');
+
+          if (mainImage && newImage) {
+            mainImage.src = newImage;
+            mainImage.srcset = newImage;
+            mainImage.alt = newTitle || '';
+          }
+          if (secondaryImage && newSecondaryImage) {
+            secondaryImage.src = newSecondaryImage;
+            secondaryImage.srcset = newSecondaryImage;
+          }
+          if (titleEl && newUrl) titleEl.href = newUrl;
+          if (productLink && newUrl) productLink.href = newUrl;
+          if (titleEl && newTitle) titleEl.textContent = newTitle;
+          if (formInput && newVariantId) formInput.value = newVariantId;
+          if (quickBuyModal && newVariantId && newHandle) {
+            quickBuyModal.setAttribute('handle', `${newHandle}?variant=${newVariantId}`);
+          }
+        });
+      }
+    });
+
+    container.dataset.initialized = 'true';
+  });
+}
+
+// Ініціалізація на завантаженні
+document.addEventListener('DOMContentLoaded', () => initVariantBlocks());
+document.addEventListener('shopify:section:load', e => initVariantBlocks(e.target));
+
+// MutationObserver для Recently Viewed
+const observer = new MutationObserver(mutations => {
+  mutations.forEach(mutation => {
+    mutation.addedNodes.forEach(node => {
+      if (node.nodeType === 1) {
+        initVariantBlocks(node);
+      }
+    });
+  });
+});
+observer.observe(document.body, { childList: true, subtree: true });
+
+// Перерахунок блоків при зміні розміру екрану
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.container-variants-product-image').forEach(container => {
+    container.dataset.initialized = 'false';
+  });
+  initVariantBlocks();
+});
+</script>
+
+
 
 {% schema %}
 {
@@ -131,7 +245,8 @@
           "label": "2"
         }
       ],
-      "default": "2"
+      "default": "2",
+      "visible_if": "{{ section.settings.stack_products }}"
     },
     {
       "type": "range",
@@ -139,7 +254,8 @@
       "min": 2,
       "max": 6,
       "label": "t:global.product_list.products_per_row_desktop",
-      "default": 4
+      "default": 4,
+      "visible_if": "{{ section.settings.stack_products }}"
     },
     {
       "type": "header",
@@ -187,7 +303,8 @@
   ],
   "presets": [
     {
-      "name": "t:sections.recently_viewed_products.presets.recently_viewed_products.name"
+      "name": "t:sections.recently_viewed_products.presets.recently_viewed_products.name",
+      "category": "t:global.categories.products"
     }
   ]
 }

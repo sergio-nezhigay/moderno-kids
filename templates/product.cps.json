@@ -1,0 +1,454 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb_PpErEE": {
+      "type": "breadcrumb",
+      "name": "Breadcrumb",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "rating_HWz6kR": {
+          "type": "rating",
+          "settings": {
+            "show_empty": true,
+            "rating_mode": "count"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_tag": "h4"
+          }
+        },
+        "vendor": {
+          "type": "vendor",
+          "disabled": true,
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "payment_terms": {
+          "type": "payment_terms",
+          "settings": {}
+        },
+        "inventory_hNm47F": {
+          "type": "inventory",
+          "settings": {
+            "show_sku": true,
+            "show_in_stock_quantity": true,
+            "low_inventory_threshold": 0,
+            "show_progress_bar": true,
+            "progress_bar_max_value": 50
+          }
+        },
+        "custom_vrt_selector_7VJQEP": {
+          "type": "custom_vrt_selector",
+          "settings": {}
+        },
+        "separator": {
+          "type": "separator",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "collapse_content": false,
+            "show_below_gallery": true
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "disabled": true,
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_style": "dropdown",
+            "swatch_selector_style": "swatch",
+            "variant_image_options": "",
+            "size_chart_page": ""
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "info_product_Pf3M48": {
+          "type": "info_product",
+          "settings": {
+            "show_info_product": true
+          }
+        },
+        "warranty_8fLj6Q": {
+          "type": "warranty",
+          "settings": {
+            "show_sticky_button": true
+          }
+        },
+        "question_UQhx8P": {
+          "type": "Question",
+          "settings": {
+            "show_questions": true
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_sticky_button": true,
+            "show_payment_button": true,
+            "show_gift_card_recipient": true,
+            "atc_button_background": "#e32c2b",
+            "atc_button_text_color": "",
+            "payment_button_background": "",
+            "payment_button_text_color": ""
+          }
+        },
+        "show_payment_icons_3drcw3": {
+          "type": "show_payment_icons",
+          "settings": {
+            "payment_icons": true,
+            "padding_bottom": 36
+          }
+        },
+        "benefits_h7zzCf": {
+          "type": "benefits",
+          "settings": {
+            "icon_1_benefit": "picto-award-gift",
+            "custom_icon_1_benefit": "shopify://shop_images/fast-delivery.png",
+            "icon_width_1_benefit": 36,
+            "mobile_icon_width_1_benefit": 36,
+            "title_1_benefit": "Free delivery",
+            "icon_2_benefit": "picto-award-gift",
+            "custom_icon_2_benefit": "shopify://shop_images/support.png",
+            "icon_width_2_benefit": 24,
+            "mobile_icon_width_2_benefit": 24,
+            "title_2_benefit": "Top-notch support",
+            "icon_3_benefit": "picto-award-gift",
+            "custom_icon_3_benefit": "shopify://shop_images/secure-payment-svgrepo-com.svg",
+            "icon_width_3_benefit": 32,
+            "mobile_icon_width_3_benefit": 32,
+            "title_3_benefit": "Secure payments"
+          }
+        },
+        "text_with_img_XVLqn6": {
+          "type": "text_with_img",
+          "disabled": true,
+          "settings": {
+            "image_mian": "shopify://shop_images/box-icon_1.svg",
+            "text_main": "<p>Free Shipping on ALL Orders</p>"
+          }
+        },
+        "text_with_img_pAMdct": {
+          "type": "text_with_img",
+          "disabled": true,
+          "settings": {
+            "image_mian": "shopify://shop_images/coin-svgrepo-com.svg",
+            "text_main": "<p>60 day returns</p>"
+          }
+        },
+        "complementary_products": {
+          "type": "complementary_products",
+          "settings": {
+            "title": "Pairs well with",
+            "products_count": 2,
+            "show_below_gallery": true,
+            "stack_products": false,
+            "show_quick_buy": true
+          }
+        },
+        "recommended_products_kNCTHa": {
+          "type": "recommended_products",
+          "settings": {
+            "main_title": "<p>Recommended products</p>",
+            "recommended_product": true,
+            "padding_top": 20,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "rating_HWz6kR",
+        "title",
+        "vendor",
+        "price",
+        "payment_terms",
+        "inventory_hNm47F",
+        "custom_vrt_selector_7VJQEP",
+        "separator",
+        "description",
+        "variant_picker",
+        "quantity_selector",
+        "info_product_Pf3M48",
+        "warranty_8fLj6Q",
+        "question_UQhx8P",
+        "buy_buttons",
+        "show_payment_icons_3drcw3",
+        "benefits_h7zzCf",
+        "text_with_img_XVLqn6",
+        "text_with_img_pAMdct",
+        "complementary_products",
+        "recommended_products_kNCTHa"
+      ],
+      "custom_css": [
+        ".accordionSimpQA {display: none !important;}"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "container_size": "xl",
+        "product_info_size": 40,
+        "show_sticky_add_to_cart": false,
+        "center_basic_info": true,
+        "desktop_media_layout": "carousel_thumbnails_bottom",
+        "desktop_media_grid_gap": 30,
+        "mobile_controls": "thumbnails",
+        "enable_media_autoplay": true,
+        "enable_video_looping": true,
+        "enable_image_zoom": true,
+        "max_image_zoom_level": 1.5
+      }
+    },
+    "question_product_HDEQKV": {
+      "type": "question-product",
+      "disabled": true,
+      "name": "Question product",
+      "settings": {
+        "padding_top": 2,
+        "padding_bottom": 50
+      }
+    },
+    "tabs_info_product_UDwy9H": {
+      "type": "tabs-info-product",
+      "blocks": {
+        "tab_bxYJtR": {
+          "type": "tab",
+          "settings": {
+            "page": "",
+            "title": "Description",
+            "icon": "",
+            "content": "{{ product.description }}",
+            "placeholder_text": "Share additional product information such as usage instructions, sizing guides, etc."
+          }
+        },
+        "tab_JkXAjL": {
+          "type": "tab",
+          "settings": {
+            "page": "shipping-prestige",
+            "title": "Shipping & Returns",
+            "icon": "",
+            "content": "",
+            "placeholder_text": "Share additional product information such as usage instructions, sizing guides, etc."
+          }
+        },
+        "tab_nMVWqW": {
+          "type": "tab",
+          "settings": {
+            "page": "",
+            "title": "Warranty",
+            "icon": "",
+            "content": "<p>A PARENTAL DECISION TO ALLOW CHILD TO OPERATE RIDE ON TOYS SHOULD BE BASED ON THE CHILD'S MATURITY, SKILL AND ABILITY TO FOLLOW RULES. CHILDREN SHOULD NOT BE LEFT UNATTENDED WHILE OPERATING RIDE ON TOYS. TO AVOID INJURIES, A PARENTAL SUPERVISION IS REQUIRED AT ALL TIMES. PROTECTIVE GEAR MUST BE USED WHILE OPERATING MOTORCYCLES, SCOOTERS, BICYCLES AND SELF BALANCING BOARDS.</p><ul><li>Most products offered by \"Moderno Kids\" come with standard 90 Days Limited Warranty (unless stated otherwise on product page) that will cover any electrical or mechanical component during the first 90 Days from the date of purchase. If any component, covered under warranty, malfunctioned within specified warranty period, replacement part will be provided free of charge and shipped to any destination within Continental United States. End user will have to install provided replacement part himself or contact phone product support for assistance. A flat rate Shipping and Handling charge of $14.99 will apply to all parts orders placed after 30 days of receiving the product. Products that require warranty service can also be shipped to Moderno Kids for diagnostic and repair. Customer will be responsible for shipping product to provided service location. All \"Moderno Kids\" branded products are warrantied and serviced directly by Moderno Kids and come with lifetime email and phone support.<br/>All other products offered on Moderno Kids website are covered by the warranty from their original manufacturers and might have different warranty terms which provided on product pages.</li><li>Product Warranty does not cover lost parts or accessories, normal wear and tear, physical damage or abuse, water or sand damage of the product. </li><li>All rechargeable batteries come with Limited 90 Days Replacement Warranty. To avoid frequent and unnecessary replacement, all batteries must be used, charged and maintained according to information listed in product user manual and on product labels. Batteries should not be stored is discharged condition, even when product is not in use.</li></ul><p>To be eligible for warranty service, product must be purchased from authorized retailer. A valid proof of purchase is required, except for orders placed directly through Moderno Kids online store.  All products purchased for commercial use covered by a Limited 30 Days Parts Only Warranty.</p><p>If you purchased service plan or product warranty from a third party company not affiliated with \"Moderno Kids\", for all replacement parts you need to contact warranty provider directly.</p><p>For all warranty or service related questions, please contact us at: <a href=\"tel:(858) 256-7890\" title=\"tel:(858) 256-7890\">(858) 256-7890</a> or email us at: <a href=\"mailto:support@modernokids.com\" title=\"mailto:support@modernokids.com\">support@modernokids.com</a></p>",
+            "placeholder_text": "Share additional product information such as usage instructions, sizing guides, etc."
+          }
+        },
+        "tab_VHn89M": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "page": "",
+            "title": "Product Care",
+            "icon": "",
+            "content": "",
+            "placeholder_text": "Share additional product information such as usage instructions, sizing guides, etc."
+          }
+        },
+        "tab_yNiczT": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "page": "",
+            "title": "Gallery",
+            "icon": "",
+            "content": "",
+            "placeholder_text": "Share additional product information such as usage instructions, sizing guides, etc."
+          }
+        }
+      },
+      "block_order": [
+        "tab_bxYJtR",
+        "tab_JkXAjL",
+        "tab_nMVWqW",
+        "tab_VHn89M",
+        "tab_yNiczT"
+      ],
+      "name": "Product Tabs",
+      "settings": {}
+    },
+    "1761642222cf167f14": {
+      "type": "apps",
+      "blocks": {
+        "smps_product_question_answer_sqa_cqVJam": {
+          "type": "shopify://apps/smps-product-question-answer/blocks/SQA/84c5ea51-4ec6-4681-8c2f-c95d8846ed7e",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "smps_product_question_answer_sqa_cqVJam"
+      ],
+      "custom_css": [
+        "div.simp-ask-question-header {display: none;}",
+        ".color-scheme--scheme-1 {padding-top: 0;}",
+        ".simpAsk-container:not(:has(.accordionSimpQA)) {display: none;}"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    },
+    "faq_QDN8t9": {
+      "type": "faq",
+      "blocks": {
+        "question_xde9Tf": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship overseas?",
+            "answer": "<p>Yes, we ship all over the world. Shipping costs will apply, and will be added at checkout. We run discounts and promotions all year, so stay tuned for exclusive deals.</p>"
+          }
+        },
+        "question_JAVqD3": {
+          "type": "question",
+          "settings": {
+            "question": "How long will it take to get my orders?",
+            "answer": "<p>It depends on where you are. Orders processed here will take 5-7 business days to arrive. Overseas deliveries can take anywhere from 7-16 days. Delivery details will be provided in your confirmation email.</p>"
+          }
+        },
+        "question_xFcDxw": {
+          "type": "question",
+          "settings": {
+            "question": "Any question?",
+            "answer": "<p>You can contact us through our contact page! We will be happy to assist you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_xde9Tf",
+        "question_JAVqD3",
+        "question_xFcDxw"
+      ],
+      "disabled": true,
+      "name": "t:sections.faq.presets.faq.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "show_categories": false,
+        "subheading": "Need help?",
+        "title": "Frequently Asked Questions",
+        "content": ""
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "hide_product_information": false,
+        "stack_products": false,
+        "recommendations_count": 10,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "title": "Related products",
+        "content": ""
+      }
+    },
+    "17588038230122690e": {
+      "type": "apps",
+      "blocks": {
+        "stamped_reviews_full_page_iKpjHc": {
+          "type": "shopify://apps/stamped-reviews/blocks/full-page/a103faaf-2125-4b0e-89fa-de5149736723",
+          "settings": {
+            "product_image": true,
+            "take": 30,
+            "label_substitute": "",
+            "color_star": "",
+            "color_verified": "",
+            "color_text": "",
+            "color_link": "",
+            "review_ids": "",
+            "product_ids": "",
+            "category": "",
+            "product_brand": "",
+            "tags": "",
+            "min_rating": "none",
+            "fill_empty": true,
+            "random": true,
+            "with_photos": false
+          }
+        }
+      },
+      "block_order": [
+        "stamped_reviews_full_page_iKpjHc"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    },
+    "recently_viewed_products_PDmae6": {
+      "type": "recently-viewed-products",
+      "name": "t:sections.recently_viewed_products.presets.recently_viewed_products.name",
+      "settings": {
+        "separate_section_with_border": true,
+        "color_scheme": "",
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_count": 9,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "title": "Recently viewed",
+        "content": ""
+      }
+    },
+    "product_reviews_rNTK3H": {
+      "type": "product-reviews",
+      "name": "Product reviews",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "breadcrumb_PpErEE",
+    "main",
+    "question_product_HDEQKV",
+    "tabs_info_product_UDwy9H",
+    "1761642222cf167f14",
+    "faq_QDN8t9",
+    "related-products",
+    "17588038230122690e",
+    "recently_viewed_products_PDmae6",
+    "product_reviews_rNTK3H"
+  ]
+}

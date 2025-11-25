@@ -15,15 +15,29 @@
         "color_scheme": "scheme-1",
         "image_size": "auto",
         "allow_transparent_header": true,
+        "show_image": true,
         "reveal": true,
         "enable_parallax": true,
-        "show_image": true,
         "show_collection_title": true,
         "show_collection_description": true,
         "show_breadcrumb": true,
         "content_width": "xs",
         "overlay_color": "#000000",
         "overlay_opacity": 30
+      }
+    },
+    "collection_product_iqWAAn": {
+      "type": "collection-product",
+      "name": "Collections",
+      "settings": {
+        "collection_list": [
+          "kids-electric-ride-on-cars",
+          "kids-electric-ride-on-trucks",
+          "kids-electric-ride-on-utvs",
+          "kids-electric-ride-on-atv-quads",
+          "kids-electric-ride-on-bikes",
+          "foot-to-floor-toys"
+        ]
       }
     },
     "main": {
@@ -50,6 +64,7 @@
   },
   "order": [
     "collection-banner",
+    "collection_product_iqWAAn",
     "main"
   ]
 }

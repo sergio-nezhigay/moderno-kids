@@ -16,6 +16,7 @@
       "settings": {
         "color_scheme": "scheme-1",
         "show_cart_note": true,
+        "allow_discount_application": true,
         "show_shipping_text": true,
         "show_view_cart_button": true,
         "show_checkout_button": true,
@@ -41,7 +42,6 @@
     },
     "privacy-banner": {
       "type": "privacy-banner",
-      "disabled": true,
       "settings": {
         "color_scheme": "",
         "title": "🍪 Cookie policy",

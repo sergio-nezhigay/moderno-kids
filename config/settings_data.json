@@ -9,7 +9,6 @@
  */
 {
   "current": {
-    "catalog_mode": false,
     "icon_stroke_width": 1.5,
     "section_vertical_spacing": "sm",
     "product_rating_color": "#1c1c1c",
@@ -21,16 +20,28 @@
     "error_color": "#cb2b2b",
     "heading_font": "instrument_sans_n4",
     "heading_text_transform": "uppercase",
-    "heading_letter_spacing": 18,
+    "heading_font_size_factor": 1.2,
+    "heading_letter_spacing": 10,
     "text_font": "nunito_n4",
-    "text_font_size_desktop": 14,
+    "text_font_size_mobile": 19,
+    "text_font_size_desktop": 16,
+    "text_font_letter_spacing": 0,
     "button_letter_spacing": 18,
+    "currency_code_enabled": false,
     "round_color_swatches": false,
     "product_image_aspect_ratio": "square",
     "show_secondary_image": true,
+    "show_vendor": false,
+    "product_title_max_lines": 0,
+    "product_card_text_font": "heading",
     "product_price_strategy": "from_price",
-    "product_color_display": "swatch",
+    "product_color_display": "hide",
+    "show_product_rating": false,
     "product_rating_mode": "count",
+    "show_quick_buy": true,
+    "show_sold_out_badge": true,
+    "show_discount": false,
+    "discount_mode": "saving",
     "cart_icon": "shopping_bag_sharp",
     "cart_show_free_shipping_bar": false,
     "cart_free_shipping_threshold": "0",
@@ -39,13 +50,79 @@
     "social_pinterest": "https://www.pinterest.com/moderno_kids",
     "social_instagram": "https://www.instagram.com/modernokids",
     "social_youtube": "https://www.youtube.com/modernokids",
-    "hide_all_prices": true,
-    "hide_prices_catalog_mode": true,
     "content_for_index": [],
+    "blocks": {
+      "3436920659579967349": {
+        "type": "shopify://apps/stamped-reviews/blocks/loyalty-rewards-launcher/a103faaf-2125-4b0e-89fa-de5149736723",
+        "disabled": false,
+        "settings": {}
+      },
+      "1575957009345749421": {
+        "type": "shopify://apps/stamped-reviews/blocks/side-drawer/a103faaf-2125-4b0e-89fa-de5149736723",
+        "disabled": true,
+        "settings": {
+          "show_avatar": true,
+          "position": "left",
+          "text": "",
+          "title": "",
+          "link": "",
+          "link_text": "",
+          "background_color": "",
+          "style_color_button_text": "",
+          "style_color_star": "",
+          "style_color_text": "",
+          "style_color_link": "",
+          "review_ids": "",
+          "product_ids": "",
+          "category": "",
+          "product_brand": "",
+          "tags": "",
+          "min_rating": "none",
+          "fill_empty": false,
+          "random": false,
+          "with_photos": false
+        }
+      },
+      "10843242192381096955": {
+        "type": "shopify://apps/smps-product-question-answer/blocks/faq-page/84c5ea51-4ec6-4681-8c2f-c95d8846ed7e",
+        "disabled": false,
+        "settings": {}
+      },
+      "4930983257329239833": {
+        "type": "shopify://apps/smps-product-question-answer/blocks/core-snippet/84c5ea51-4ec6-4681-8c2f-c95d8846ed7e",
+        "disabled": false,
+        "settings": {}
+      },
+      "7612553728132747764": {
+        "type": "shopify://apps/stamped-reviews/blocks/net-promoter-score-form-modal/a103faaf-2125-4b0e-89fa-de5149736723",
+        "disabled": true,
+        "settings": {
+          "email": "",
+          "name": "",
+          "title": "",
+          "message": "Enable advanced features and increase your monthly order limit to match your business's needs.",
+          "reason": "",
+          "thank_you": "",
+          "label_name": "",
+          "label_email": ""
+        }
+      },
+      "5048695449074702111": {
+        "type": "shopify://apps/b2stock-back-in-stock-notify/blocks/app-embed-v2/903cdcfc-ae13-4f06-ac24-538c4ad9c9fc",
+        "disabled": false,
+        "settings": {
+          "allow_preorder": true,
+          "allow_resubscribe": true,
+          "variant_selector": "[name=id]",
+          "option_selector": "",
+          "custom_settings": "{\"logs\":\"false\"}"
+        }
+      }
+    },
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#efefef",
+          "background": "#ffffff",
           "background_gradient": "",
           "text_color": "#1c1c1c",
           "primary_button_background": "#1c1c1c",
@@ -89,7 +166,7 @@
       },
       "scheme-280dabbe-f062-4d51-a321-718853361b40": {
         "settings": {
-          "background": "#000000",
+          "background": "#1c1c1c",
           "background_gradient": "",
           "text_color": "#ffffff",
           "primary_button_background": "#000000",
@@ -101,7 +178,7 @@
     }
   },
   "presets": {
-    "Allure": {
+    "Prestige": {
       "section_vertical_spacing": "md",
       "heading_font": "instrument_sans_n4",
       "heading_letter_spacing": 18,

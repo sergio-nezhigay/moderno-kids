@@ -1,3 +1,26 @@
+<style>
+.container--sm.main-container-cart{
+  --container-max-width: 1200px;
+}
+.main-text-container-cart{
+  display: flex;
+  justify-content: space-around;
+  font-size: 8px;
+  flex-wrap: wrap;
+  text-align: center;
+  background-color: #b76c6c;
+  align-items: center;
+  height: auto;
+  gap: 9px;
+  padding: 10px 0;
+  column-gap: 16px;
+  color: white;
+  margin-bottom: 14px;
+}
+.text-subdued.main-text-bottom-cart{
+  font-weight: bold;
+}
+</style>
 {%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient | default: section.settings.color_scheme.settings.background | md5 -%}
 
 <div class="section-spacing section-spacing--tight color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }}">
@@ -14,7 +37,7 @@
       </div>
     </div>
   {%- else -%}
-    <div class="container container--sm">
+    <div class="container container--sm main-container-cart">
       <div class="section-stack">
         <div class="section-header justify-self-center text-center">
           <div class="v-stack gap-4">
@@ -25,7 +48,12 @@
             {%- endif -%}
           </div>
         </div>
-
+        <div>
+        <div class="main-text-container-cart">
+          {% for block in section.blocks %}
+            <span>{{ block.settings.main_text }}</span>
+          {% endfor %}
+        </div>
         <form action="{{ routes.cart_url }}" method="POST" class="cart-page">
           <input type="hidden" name="attributes[products_mobile_grid_mode]" value="">
           <input type="hidden" name="attributes[products_desktop_grid_mode]" value="">
@@ -89,6 +117,29 @@
               {%- endif -%}
 
               <div class="cart-recap">
+                {%- if section.settings.allow_discount_application -%}
+                  {%- render 'cart-discount' -%}
+                {%- endif -%}
+
+                {%- if cart.cart_level_discount_applications.size > 0 -%}
+                  <div class="h-stack gap-3">
+                    {%- for discount_application in cart.cart_level_discount_applications -%}
+                      <div class="h-stack justify-start gap-2">
+                        <span class="discount-badge text-xs">
+                          {%- render 'icon' with 'discount', width: 12 -%}
+                          {{- discount_application.title -}} (-{{ discount_application.total_allocated_amount | money }})
+
+                          {%- if section.settings.allow_discount_application and discount_application.type != '' -%}
+                            <cart-discount-remove-button discount-code="{{ discount_application.title | escape }}" class="h-stack align-center">
+                              <button type="button">{%- render 'icon' with 'close', width: 8 -%}</button>
+                            </cart-discount-remove-button>
+                          {%- endif -%}
+                        </span>
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+
                 {%- comment -%}Give apps a special hook to add features on the recap (such as capturing delivery dates){%- endcomment -%}
                 {%- for block in section.blocks -%}
                   {%- if block.type == '@app' -%}
@@ -116,13 +167,6 @@
                   </div>
                 {%- endif -%}
 
-                {% for discount_application in cart.cart_level_discount_applications %}
-                  <div class="h-stack justify-start gap-2">
-                    <span class="discount-badge text-xs">{%- render 'icon' with 'discount', width: 12 -%} {{- discount_application.title -}}</span>
-                    <span class="text-subdued">-{{ discount_application.total_allocated_amount | money }}</span>
-                  </div>
-                {% endfor %}
-
                 <div class="h-stack justify-start gap-2">
                   <span class="text-lg">{{ 'cart.general.total' | t }}:</span>
                   <span class="text-lg">{{- cart.total_price | money_with_currency -}}</span>
@@ -132,11 +176,11 @@
                   {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
                     <p class="text-subdued text-sm">{{ 'cart.general.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}</p>
                   {%- elsif cart.taxes_included -%}
-                    <p class="text-subdued text-sm">{{ 'cart.general.taxes_included_but_shipping_at_checkout' | t }}</p>
+                    <p class="text-subdued text-sm main-text-bottom-cart">{{ 'cart.general.taxes_included_but_shipping_at_checkout' | t }}</p>
                   {%- elsif shop.shipping_policy.body != blank -%}
                     <p class="text-subdued text-sm">{{ 'cart.general.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}</p>
                   {%- else -%}
-                    <p class="text-subdued text-sm">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
+                    <p class="text-subdued text-sm">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>dd
                   {%- endif -%}
                 {%- endif -%}
 
@@ -167,6 +211,7 @@
             {%- render 'shipping-estimator' -%}
           {%- endif -%}
         </form>
+        </div>
       </div>
     </div>
   {%- endif -%}
@@ -189,6 +234,12 @@
       "id": "show_cart_note",
       "label": "t:sections.main_cart.show_cart_note",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "allow_discount_application",
+      "label": "t:sections.main_cart.allow_discount_application",
+      "default": false
     },
     {
       "type": "checkbox",
@@ -218,8 +269,18 @@
   ],
   "blocks": [
     {
-      "type": "@app"
-    }
+      "type": "text",
+      "name": "Text",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "main_text",
+          "label": "Text"
+        },
+      ]
+    },
+    { "type": "@app" }
   ]
 }
 {% endschema %}

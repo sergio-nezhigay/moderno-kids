@@ -61,6 +61,7 @@
         "icon-3",
         "icon-4"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": true,
@@ -73,8 +74,17 @@
     "footer": {
       "type": "footer",
       "blocks": {
+        "text_xQqkEz": {
+          "type": "text",
+          "settings": {
+            "title": "Get In Touch",
+            "content": "<p>QUESTIONS? CALL US: <a href=\"tel:(858) 256-7890\" title=\"tel:(858) 256-7890\">(858) 256-7890</a></p><p><a href=\"mailto:MONDAY - FRIDAY 10AM TO 6PM EST\">MONDAY - FRIDAY 10AM TO 6PM EST</a></p>",
+            "enable_follow_on_shop": false
+          }
+        },
         "newsletter": {
           "type": "newsletter",
+          "disabled": true,
           "settings": {
             "title": "Newsletter",
             "content": "<p>Sign up to our newsletter to receive exclusive offers.</p>",
@@ -85,21 +95,22 @@
         "links": {
           "type": "links",
           "settings": {
-            "menu": "footer",
+            "menu": "customer-help-prestige",
             "show_menu_title": true,
-            "menu_title": ""
+            "menu_title": "Customer Help"
           }
         },
         "text": {
           "type": "text",
           "settings": {
             "title": "About",
-            "content": "<p>Use this text area to tell your customers about your brand and vision. You can change it in the theme editor.</p>",
+            "content": "<p>Best Boys and Girls 12V Power Battery-Operated Electric Kids Ride-On Cars with LED Wheels and RC Parental Remote Control. Innovative, Educational, and Fun Toys.</p>",
             "enable_follow_on_shop": true
           }
         }
       },
       "block_order": [
+        "text_xQqkEz",
         "newsletter",
         "links",
         "text"

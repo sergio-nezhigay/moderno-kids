@@ -1,0 +1,62 @@
+{{ 'section-riviews.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}    
+.main-section-reviews-product{
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+.main-section-reviews-product:has(#stamped-reviews-tab:empty) {
+  display: none;
+}
+{%- endstyle -%}
+<script async 
+  type="text/javascript" 
+  data-api-key="pubkey-7X996tgZaB8Mt6G0I73N945abS0FbZ" 
+  id="stamped-script" 
+  src="https://cdn-stamped-io.azureedge.net/files/widget.min.js">
+</script>
+
+<div 
+class="main-section-reviews-product"
+  id="stamped-main-widget" 
+  data-widget-type="main_widget" 
+  data-product-id="{{ product.id }}" 
+  data-name="{{ product.title | escape }}" 
+  data-url="{{ shop.url }}{{ product.url }}" 
+  data-image-url="{{ product.featured_image | img_url: 'large' }}" 
+  data-description="{{ product.description | strip_html | escape }}" 
+  data-product-sku="{{ product.handle }}">
+</div>
+
+{% schema %}
+{
+  "name": "Product reviews",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+        "name": "Product reviews"
+    },
+  ]
+}
+{% endschema %}

@@ -1,5 +1,16 @@
 {%- if section.blocks.size > 0 -%}
   <style>
+    .announcement-bar{
+      width: 100%;
+      padding: 0;
+      color: {{ section.settings.main_color }};
+    }
+    .announcement-bar__carousel{
+      width: 100vw;
+      max-width: 100%;
+      height: 32px;
+      background: {{ section.settings.background_color }};
+    }
     :root {
       --announcement-bar-is-sticky: {% if section.settings.enable_sticky %}1{% else %}0{% endif %};
 
@@ -71,6 +82,10 @@
 {
   "name": "t:sections.announcement_bar.name",
   "class": "shopify-section--announcement-bar",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["header"]
+  },
   "tag": "aside",
   "max_blocks": 5,
   "blocks": [
@@ -95,6 +110,16 @@
       "default": "scheme-3"
     },
     {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background bar"
+    },
+    {
+      "type": "color",
+      "id": "main_color",
+      "label": "Color text bar"
+    },
+    {
       "type": "checkbox",
       "id": "enable_sticky",
       "label": "t:sections.announcement_bar.enable_sticky_bar"
@@ -113,7 +138,8 @@
       "step": 1,
       "unit": "sec",
       "label": "t:sections.announcement_bar.cycle_speed",
-      "default": 5
+      "default": 5,
+      "visible_if": "{{ section.settings.autoplay }}"
     },
     {
       "type": "range",
@@ -132,6 +158,19 @@
       "unit": "px",
       "label": "t:sections.announcement_bar.mobile_text_size",
       "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.announcement_bar.name",
+      "blocks": [
+        {
+          "type": "message",
+          "settings": {
+            "text": "Announce something here"
+          }
+        }  
+      ]
     }
   ]
 }

@@ -1,0 +1,175 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+VARIANT PICKER
+----------------------------------------------------------------------------------------------------------------------
+
+Render the variant picker option selectors.
+
+********************************************
+Supported variables
+********************************************
+
+* product: the product for which to render the selector (required)
+* form_id: the ID of the form to which the variant picker belongs (required)
+* context: the context of the variant picker. Can be "main_product", "featured_product" or "quick_buy" (required)
+* hide_sold_out_variants: if set to true, the sold out or unavailable variants are hidden
+* selector_style: the selector style to use for the main selectors
+* swatch_selector_style: the selector style to use for the dedicated swatch selectors
+* variant_image_options: a list of option names for which to use the variant image selector mode
+* size_chart_page: the page to use for the size chart
+{%- endcomment -%}
+<style>
+x-popover.main-product-bottom-color{
+    min-width: 250px;
+}
+variant-picker.variant-picker-main-mobile-container{
+  display: none;
+}
+</style>
+{%- liquid
+  assign color_label_list = 'general.label.color' | t | replace: ', ', ',' | downcase | split: ','
+  assign size_label_list = 'general.label.size' | t | replace: ', ', ',' | downcase | split: ','
+  assign variant_image_options = variant_image_options | replace: ', ', ',' | downcase | split: ','
+
+  if context == 'main_product'
+    assign is_main_product = true
+  endif
+-%}
+
+{%- unless product.has_only_default_variant -%}
+  <variant-picker class="variant-picker-main-mobile-container variant-picker v-stack gap-4" section-id="{{ section.id }}-1" form-id="{{ form_id }}-1" context="{{ context }}-1" handle="{{ product.handle }}" {% if context == 'main_product' %}update-url{% endif %}>
+    {%- comment -%}
+    The variant data is outputted as a JSON, which allows the theme to emit an event with the data when the variant changes. This must not be removed.
+    {%- endcomment -%}
+    <script data-variant type="application/json">
+      {{- product.selected_or_first_available_variant | json -}}
+    </script>
+
+    {%- for option in product.options_with_values -%}
+      {% liquid
+        assign option_downcase = option.name | downcase
+        assign resolved_option_selector_style = selector_style
+
+        assign swatch_count = option.values | map: 'swatch' | compact | size
+
+        if swatch_count > 0 and swatch_selector_style != 'none'
+          # Use the swatch selector type only if we have at least one swatch and a supported swatch selector type
+          assign resolved_option_selector_style = swatch_selector_style
+        endif
+
+        # Implementation note: if the option value has no native swatch, BUT that the option name matches a hardcoded list of color names,
+        # we fallback to the legacy config-based system. This allows to keep compatibility with stores that were using the config-based, and
+        # allow those merchants to upgrade to the new system at their own pace.
+        if swatch_count == 0 and color_label_list contains option_downcase and swatch_selector_style != 'none'
+          assign resolved_option_selector_style = swatch_selector_style
+        endif
+
+        if variant_image_options contains option_downcase
+          assign resolved_option_selector_style = 'variant_image'
+        endif
+      %}
+      {%- if option.name == 'Color' -%}
+        <fieldset class="variant-picker__option v-stack gap-2 {{ id_picker }}">
+          <div class="relative">
+            {%- capture popover_id -%}popover-variant-dropdown-bottom-{{ section.id }}-{{ product.id }}-{{ option.position }}{%- endcapture -%}
+            
+            <button type="button" class="select" aria-controls="{{ popover_id }}" aria-expanded="false">
+              <span id="{{ popover_id }}-selected-value">{{- option.selected_value -}}</span>
+              {%- render 'icon' with 'dropdown-chevron' -%}
+            </button>
+            
+            <x-popover id="{{ popover_id }}" class="main-product-bottom-color popover popover--top-start color-scheme color-scheme--dialog" close-on-listbox-change>
+              <p class="h5" slot="header">{{ option.name }}</p>
+              
+              <div class="popover__value-list">
+                {%- assign param_name = form_id | append: '-option' | append: option.position -%}
+                
+                {%- for option_value in option.values -%}
+                  {%- capture option_markup -%}
+                    <span>{{- option_value -}}</span>
+                    
+                    {%- if option_value.available == false -%}
+                      <span>
+                        {%- if option_value.variant == nil -%}
+                          {{- 'product.general.unavailable_button' | t -}}
+                        {%- else -%}
+                          {{- 'product.general.sold_out_badge' | t -}}
+                        {%- endif -%}
+                      </span>
+                    {%- endif -%}
+                  {%- endcapture -%}
+                  
+                  <label class="popover__value-option h-stack justify-between gap-2" for="{{ param_name }}-{{ option_value.id }}">
+                    <input class="sr-only" form="{{ form_id }}" type="radio" id="{{ param_name }}-{{ option_value.id }}" name="{{ param_name }}" {% if option_value.product_url != blank %}data-product-url="{{ option_value.product_url | escape }}"{% endif %} data-option-position="{{ option.position }}" value="{{ option_value.id }}" {% if option_value.selected %}checked{% endif %}>
+                    {{- option_markup -}}
+                  </label>
+                {%- endfor -%}
+              </div>
+            </x-popover>
+          </div>
+        </fieldset>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- unless request.design_mode -%}
+      <noscript>
+        {%- assign input_label = 'product.general.variant' | t -%}
+
+        {%- capture select_options -%}
+          {%- for variant in product.variants -%}
+            <option {% if variant == product.selected_or_first_available_variant %}selected="selected"{% endif %} {% unless variant.available %}disabled="disabled"{% endunless %} value="{{ variant.id }}">{{ variant.title }} - {{ variant.price | money }}</option>
+          {%- endfor -%}
+        {%- endcapture -%}
+
+        {%- render 'select', label: input_label, form: form_id, name: 'id', options: select_options -%}
+      </noscript>
+    {%- endunless -%}
+  </variant-picker>
+{%- endunless -%}
+<script>
+(function() {
+    const buttonContainer = document.querySelector('.container-button-main-bottom');
+    const button = buttonContainer.querySelector('button');
+    const firstContainer = document.querySelector('.container--xl');
+
+    function updateButtonVisibility() {
+        if (!firstContainer) return;
+
+        const rect = firstContainer.getBoundingClientRect();
+
+        // Кнопка з'являється, коли блок .container--xl повністю прокручений вгору
+        if (rect.bottom <= 0) {
+            buttonContainer.style.opacity = '1';
+            buttonContainer.style.pointerEvents = 'auto';
+            localStorage.setItem('buttonActive', 'true');
+        } else {
+            buttonContainer.style.opacity = '0';
+            buttonContainer.style.pointerEvents = 'none';
+            localStorage.setItem('buttonActive', 'false');
+        }
+    }
+
+    // Ініціалізація стану при завантаженні сторінки
+    updateButtonVisibility();
+
+    // Відслідковування скролу
+    window.addEventListener('scroll', updateButtonVisibility);
+
+    // Блокування кнопки, якщо блок ще видно
+    button.addEventListener('click', (e) => {
+        const rect = firstContainer.getBoundingClientRect();
+        if (rect.bottom > 0) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+    });
+
+    // Відслідковування змін у опціях форми
+    document.querySelectorAll('input[name^="{{ form_id }}-option"]').forEach(input => {
+        input.addEventListener('change', () => {
+            updateButtonVisibility();
+        });
+    });
+})();
+</script>

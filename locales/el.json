@@ -107,7 +107,7 @@
       "view_in_space": "Προβολή στον χώρο σας",
       "taxes_included": "Συμπεριλαμβάνονται φόροι.",
       "taxes_excluded": "Δεν συμπεριλαμβάνονται οι φόροι.",
-      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Τα έξοδα αποστολής υπολογίζονται<\/a> στο ταμείο",
+      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Τα έξοδα αποστολής υπολογίζονται</a> στο ταμείο",
       "size_chart": "Πίνακας μεγεθών",
       "available_colors_count": {
         "one": "{{ count }} χρώμα διαθέσιμο",
@@ -365,9 +365,9 @@
       "view_cart": "Προβολή καλαθιού",
       "checkout": "Ταμείο",
       "we_accept": "Δεχόμαστε",
-      "taxes_and_shipping_policy_at_checkout_html": "Οι φόροι και τα <a href=\"{{ link }}\" class=\"link\">έξοδα αποστολής<\/a> υπολογίζονται στο ταμείο",
+      "taxes_and_shipping_policy_at_checkout_html": "Οι φόροι και τα <a href=\"{{ link }}\" class=\"link\">έξοδα αποστολής</a> υπολογίζονται στο ταμείο",
       "taxes_included_but_shipping_at_checkout": "Ο φόρος περιλαμβάνεται και τα έξοδα αποστολής υπολογίζονται στο ταμείο",
-      "taxes_included_and_shipping_policy_html": "Ο φόρος περιλαμβάνεται. <a href=\"{{ link }}}\" class=\"link\">Τα έξοδα αποστολής<\/a> υπολογίζονται στο ταμείο.",
+      "taxes_included_and_shipping_policy_html": "Ο φόρος περιλαμβάνεται. <a href=\"{{ link }}}\" class=\"link\">Τα έξοδα αποστολής</a> υπολογίζονται στο ταμείο.",
       "taxes_and_shipping_at_checkout": "Οι φόροι και τα έξοδα αποστολής υπολογίζονται στο ταμείο"
     },
     "order": {
@@ -391,6 +391,10 @@
       "one_result": "Υπάρχει μία χρέωση αποστολής για τη διεύθυνσή σας:",
       "multiple_results": "Υπάρχουν διάφορες χρεώσεις αποστολής για τη διεύθυνσή σας:",
       "error": "Παρουσιάστηκαν ένα ή περισσότερα σφάλματα κατά την ανάκτηση των χρεώσεων αποστολής:"
+    },
+    "discount": {
+      "label": "Κωδικός έκπτωσης",
+      "error": "Εισαγάγετε έναν έγκυρο κωδικό έκπτωσης"
     }
   },
   "404": {

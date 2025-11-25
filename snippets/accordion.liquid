@@ -24,7 +24,9 @@ Supported parameters
 {%- endcomment -%}
 
 <accordion-disclosure class="accordion {% if size %}accordion--{{ size }}{% endif %} {% if bleed %}bleed sm:unbleed{% endif %}" {{ block.shopify_attributes }}>
-  <details class="accordion__disclosure group" {% if open %}open aria-expanded="true"{% else %}aria-expanded="false"{% endif %}>
+  <details class="accordion__disclosure group main-accordion-contain" 
+    {% if ind <= 3 %}open aria-expanded="true"{% else %}aria-expanded="false"{% endif %}
+  >
     <summary>
       {%- comment -%}iOS 14 does not support flex on the summary itself, so we have to use this extra div{%- endcomment -%}
       <span class="accordion__toggle {% if show_title_as_text %}text-lg{% else %}h6{% endif %}">

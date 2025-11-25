@@ -53,10 +53,30 @@
         <div class="container">
           <div class="section-stack">
             <div class="section-header justify-self-center text-center">
-              <div class="v-stack gap-4">
+              {%- assign filtered_results = 0 -%}
+
+{%- assign filtered_results = 0 | plus: 0 -%}
+
+{%- for result in search.results -%}
+  {%- if result.object_type == 'product' -%}
+    {%- unless result.template_suffix == 'cps' -%}
+      {%- assign filtered_results = filtered_results | plus: 1 -%}
+    {%- endunless -%}
+  {%- else -%}
+    {% comment %} {%- assign filtered_results = filtered_results | plus: 1 -%} {% endcomment %}
+  {%- endif -%}
+{%- endfor -%}
+
+<div class="v-stack gap-4">
+  <h1 class="h2">Search</h1>
+  <p>{{ filtered_results }} results for "{{ search.terms }}"</p>
+</div>
+
+
+              {% comment %} <div class="v-stack gap-4">
                 <h1 class="h2">{{ 'search.general.title' | t }}</h1>
                 <p>{{ 'search.results_count_for_terms' | t: count: search.results_count, terms: search.terms }}</p>
-              </div>
+              </div> {% endcomment %}
             </div>
 
             <div class="main-search">
@@ -169,7 +189,9 @@
 
                             <product-list id="product-list-{{ section.id }}" class="product-list">
                               {%- for product in product_results -%}
-                                {%- render 'product-card', product: product, stacked: true, reveal: settings.stagger_products_apparition, position: forloop.index -%}
+                                {% unless product.template_suffix == 'cps' %}
+                                  {%- render 'product-card', product: product, stacked: true, reveal: settings.stagger_products_apparition, position: forloop.index -%}
+                                {% endunless %}
                               {%- endfor -%}
                             </product-list>
 

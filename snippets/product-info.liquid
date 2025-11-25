@@ -1,21 +1,112 @@
 {%- comment -%}
-----------------------------------------------------------------------------------------------------------------------
-PRODUCT INFO
-----------------------------------------------------------------------------------------------------------------------
+  ----------------------------------------------------------------------------------------------------------------------
+  PRODUCT INFO
+  ----------------------------------------------------------------------------------------------------------------------
 
-This snippet renders all the blocks of a given product. It uses the blocks of the section currently in use (there is
-no need to manually pass the section as it is globally available)
+  This snippet renders all the blocks of a given product. It uses the blocks of the section currently in use (there is
+  no need to manually pass the section as it is globally available)
 
-********************************************
-Supported variables
-********************************************
+  ********************************************
+  Supported variables
+  ********************************************
 
-* product: the product on which to render the information (if blank, it renders placeholder information)
-* product_form_id: the ID of the product form
-* center_basic_info: if true, the basic information (product title, vendor, price) are centered on mobile
-* has_content_below_gallery: if true, the product has extra information show below the gallery
-* context: the context of the product info. Can be "main_product", "featured_product" or "quick_buy"
+  * product: the product on which to render the information (if blank, it renders placeholder information)
+  * product_form_id: the ID of the product form
+  * center_basic_info: if true, the basic information (product title, vendor, price) are centered on mobile
+  * has_content_below_gallery: if true, the product has extra information show below the gallery
+  * context: the context of the product info. Can be "main_product", "featured_product" or "quick_buy"
 {%- endcomment -%}
+<style>
+  .product-info__block-item{
+    width: 100%;
+  }
+  .main-container-benefits{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .container-icon-benefit{
+    width: fit-content;
+    margin: 0 auto;
+  }
+  .container-benefit{
+    display: grid;
+    align-items: center;
+    gap: 12px;
+  }
+  .main-container-info-product{
+    display: flex;
+    background: #E5E5E5;
+    align-items: center;
+    border-radius: 12px;
+    padding: 10px;
+    gap: 11px;
+  }
+  .main-container-infos{
+    display: grid;
+    gap: 15px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .main-image-info-product{
+    width: 25px;
+    object-fit: contain;
+  }
+  .title-main-info-product{
+    line-height: normal;
+  }
+  .image-main-benefit{
+    margin: 0 auto;
+  }
+  @media(max-width: 767px){
+    .main-container-infos{
+      gap: 10px;
+    }
+    .title-main-info-product{
+      font-size: 12px;
+    }
+    .main-container-info-product{
+      gap: 10px;
+    }
+    .main-image-info-product{
+      width: 20px;
+    }
+  }
+  {% comment %} @media(max-width: 400px){
+    .main-container-benefits{
+      grid-template-columns: 1fr 1fr;
+    }
+  } {% endcomment %}
+  .shopify-payment-button__more-options{
+    display: none;
+  }
+  .payment-methods.payment-methods-product{
+    gap: 10px;
+    margin: 0 auto;
+    width: fit-content;
+  }
+  .main-rating-product-top svg.icon.icon-star-rating path{
+    fill: gold;
+  }
+  @media(min-width: 1000px){
+    #simpAskQuestion .button,
+    #simpAskQuestion a.btn{
+      position: static;
+      margin: 0;
+    }
+    div.simp-ask-question-header{
+      padding: 16px 11px;
+    }
+  }
+  #simpAskQuestion.simpAsk-container h2{
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+</style>
+{% assign hide_sold_out_variants = '' %}
+{% assign selector_style = '' %}
+{% assign swatch_selector_style = '' %}
+{% assign variant_image_options = '' %}
+{% assign size_chart_page = '' %}
 
 <safe-sticky class="product-info {% if center_basic_info %}product-info--center{% endif %}">
   <div class="product-info__block-list">
@@ -58,13 +149,13 @@ Supported variables
         endif
 
         comment
-        You can use your own condition to create smart grouping. When two or more blocks match the condition, they are
-        automatically grouped by a div that will take the desired class. This can even work for more than 2 elements
-        (for instance if you specify accordion follow by an accordion). The theme takes care of properly opening and
-        closing the group for proper HTML. In order to make it work, you need to create one condition explaining when
-        to enter into the group, and you need to indicate a block_group_class and block_group_name. Most of the time,
-        the two will be identical. However, the block_group_name must be unique. This means that as long as the block_group_name
-        stays the same, then another group will not be created as long as the conditions match.
+          You can use your own condition to create smart grouping. When two or more blocks match the condition, they are
+          automatically grouped by a div that will take the desired class. This can even work for more than 2 elements
+          (for instance if you specify accordion follow by an accordion). The theme takes care of properly opening and
+          closing the group for proper HTML. In order to make it work, you need to create one condition explaining when
+          to enter into the group, and you need to indicate a block_group_class and block_group_name. Most of the time,
+          the two will be identical. However, the block_group_name must be unique. This means that as long as the block_group_name
+          stays the same, then another group will not be created as long as the conditions match.
         endcomment
 
         assign allow_block_group = true
@@ -114,12 +205,7 @@ Supported variables
         {%- case block.type -%}
           {%- when '@app' -%}
             {%- render block -%}
-            {%- when 'custom_vrt_selector' -%}
-              {% render 'custom_vrt_selector',
-                product: product,
-                settings: block.settings,
-                block: block
-              %}
+
           {%- when 'vendor' -%}
             {%- if product != blank -%}
               {%- render 'vendor' with product.vendor, class: 'h6 link-faded' -%}
@@ -145,12 +231,6 @@ Supported variables
               </h2>
             {%- endif -%}
 
-          {%- when 'sku' -%}
-            {% if product.selected_or_first_available_variant.sku != blank %}
-              <variant-sku class="variant-sku text-sm text-subdued">
-                {{- 'product.general.sku' | t }} {{ product.selected_or_first_available_variant.sku -}}
-              </variant-sku>
-            {%- endif -%}
 
           {%- when 'badges' -%}
             {%- if product != blank -%}
@@ -160,10 +240,9 @@ Supported variables
           {%- when 'price' -%}
             {%- if product.selected_or_first_available_variant != nil -%}
               <div class="v-stack">
-                {%- render 'price-list', product: product, variant: product.selected_or_first_available_variant, context: 'product' -%}
-<div class="product-desktop-labels">
-  {% render 'custom-label', product: product %}
-</div>
+                {% comment %} {%- render 'price-list', product: product, variant: product.selected_or_first_available_variant, context: 'product' -%} {% endcomment %}
+                {%- render 'price-list-main', product: product, variant: product.selected_or_first_available_variant, context: 'product' -%}
+
                 {%- if block.settings.show_taxes_notice -%}
                   <p class="text-sm text-subdued">
                     {%- if cart.taxes_included -%}
@@ -179,25 +258,28 @@ Supported variables
                 {%- endif -%}
               </div>
             {%- endif -%}
-
+            {%- when "recommended_products" -%}
+            {% if block.settings.recommended_product %}
+              {%- render "recommended-products", block: block -%}    
+            {% endif %}
+          
           {%- when 'payment_terms' -%}
-  {%- unless settings.catalog_mode -%}  
-    {%- if product != blank -%}
-      <payment-terms class="payment-terms">
-        {%- capture product_installment_form_id -%}{{ product_form_id }}-payment-installment{%- endcapture -%}
+            {%- if product != blank -%}
+              <payment-terms class="payment-terms">
+                {%- capture product_installment_form_id -%}{{ product_form_id }}-payment-installment{%- endcapture -%}
 
-        {%- form 'product', product, id: product_installment_form_id -%}
-          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-          {{- form | payment_terms -}}
-        {%- endform -%}
-      </payment-terms>
-    {%- endif -%}
-  {%- endunless -%}
-
+                {%- form 'product', product, id: product_installment_form_id -%}
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                  {{- form | payment_terms -}}
+                {%- endform -%}
+              </payment-terms>
+            {%- endif -%}
 
           {%- when 'rating' -%}
             {%- if product != blank -%}
+              <div class='main-rating-product-top'>
               {%- render 'product-rating', product: product, show_empty: block.settings.show_empty, display_mode: block.settings.rating_mode, show_placeholder: false -%}
+              </div>
             {%- else -%}
               {%- render 'product-rating', show_placeholder: true -%}
             {%- endif -%}
@@ -222,7 +304,21 @@ Supported variables
                 </div>
               {%- endif -%}
             {%- endif -%}
+                      {%- when 'sku' -%}
+            {% if product.selected_or_first_available_variant.sku != blank %}
+              <variant-sku class="variant-sku text-sm text-subdued">
+                {{- 'product.general.sku' | t }} {{ product.selected_or_first_available_variant.sku -}}
+              </variant-sku>
+            {%- endif -%}
 
+          {%- when 'Question' -%}
+            {% if block.settings.show_questions %}
+              <div 
+                id="simp_sqa_widget_content"
+                data-product-id="{{ product.id }}"
+                data-product-handle="{{ product.handle }}">
+              </div>
+            {% endif %}
           {%- when 'variant_picker' -%}
             {%- if product != blank -%}
               {%- render 'variant-picker',
@@ -234,6 +330,12 @@ Supported variables
                   swatch_selector_style: block.settings.swatch_selector_style,
                   variant_image_options: block.settings.variant_image_options,
                   size_chart_page: block.settings.size_chart_page -%}
+                    {% assign hide_sold_out_variants = block.settings.hide_sold_out_variants %}
+                  {% assign selector_style = block.settings.selector_style %}
+                  {% assign swatch_selector_style = block.settings.swatch_selector_style %}
+                  {% assign variant_image_options = block.settings.variant_image_options %}
+                  {% assign size_chart_page = block.settings.size_chart_page %}
+                  
             {%- endif -%}
 
           {%- when 'product_variations' -%}
@@ -355,26 +457,320 @@ Supported variables
 
           {%- when 'inventory' -%}
             {%- render 'inventory',
+                block: block,
                 variant: product.selected_or_first_available_variant,
                 show_in_stock_quantity: block.settings.show_in_stock_quantity,
                 show_progress_bar: block.settings.show_progress_bar,
                 progress_bar_max_value: block.settings.progress_bar_max_value,
                 low_threshold: block.settings.low_inventory_threshold
             -%}
+          {%- when 'info_product' -%}
+            {% if block.settings.show_info_product %}
+              {% assign infos = shop.metaobjects['product_information'].values %}
+              {% for info in infos %}
+                {% for p in info.products.value %}
+                  {% if p.handle == product.handle %}
+                    {% assign images = info.image.value %}
+                    
+                    <div class="main-container-infos">
+                      {% for image in images %}
+                        <div class='main-container-info-product'>
+                          {{image | image_url: width: image.width | image_tag: class: "main-image-info-product"  }}
+                          <div class='title-main-info-product'>{{info.title.value[forloop.index0] }}</div>
+                        </div> 
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              {% endfor %}
+            {% endif %}
+            
+          {%- when 'benefits' -%} 
+            <div class='main-container-benefits'>
+              {%- for i in (0..2) -%}
+                <div class='container-benefit'>
+                  {% assign icon_custom_key = 'custom_icon_' | append: forloop.index | append: '_benefit' %}
+                  {% assign custom_icon = block.settings[icon_custom_key] %}
+                  {% assign icon_key = 'icon_' | append: forloop.index | append: '_benefit' %}
+                  {% assign icon_main = block.settings[icon_key] %}
 
-         {%- when 'buy_buttons' -%}
-  {%- unless settings.catalog_mode -%} 
-    {%- render 'buy-buttons',
-        product: product,
-        form_id: product_form_id,
-        show_payment_button: block.settings.show_payment_button,
-        show_gift_card_recipient: block.settings.show_gift_card_recipient,
-        atc_button_background: block.settings.atc_button_background,
-        atc_button_text_color: block.settings.atc_button_text_color,
-        payment_button_background: block.settings.payment_button_background,
-        payment_button_text_color: block.settings.payment_button_text_color
-    -%}
-  {%- endunless -%}
+                  {% assign icon_mobile_key = 'mobile_icon_width_' | append: forloop.index | append: '_benefit' %}
+                  {% assign mobile_icon_width = block.settings[icon_mobile_key] %}
+
+                  {% assign icon_width_key = 'icon_width_' | append: forloop.index | append: '_benefit' %}
+                  {% assign icon_width = block.settings[icon_width_key] %}
+              
+                  {% assign title_key = 'title_' | append: forloop.index | append: '_benefit' %}
+                  {% assign title_main = block.settings[title_key] %}
+              
+               
+                  {%- if custom_icon != blank -%}
+                    {%- capture sizes -%}{{ icon_width }}px{%- endcapture -%}
+                    {%- capture widths -%}{{ icon_width }}, {{icon_width | times: 2 | at_most: custom_icon.width }}{%- endcapture -%}
+                    {%- capture style -%}--image-mobile-max-width: {{ mobile_icon_width }}px; --image-max-width: {{ icon_width }}px{%- endcapture -%}
+                    {{- custom_icon | image_url: width: custom_icon.width | image_tag: loading: loading_strategy, sizes: sizes, widths: widths, class: 'constrained-image image-main-benefit', style: style -}}
+                  {%- else -%}
+                    <div class='container-icon-benefit' style="{% render 'surface' %}">
+                      {%- render 'icon' with icon_main, width: mobile_icon_width, class: 'sm:hidden' -%}
+                      {%- render 'icon' with icon_main, width: icon_width, class: 'hidden sm:block' -%}
+                    </div>
+                  {%- endif -%}
+                  {%- if title_main != blank  -%}
+                    <div class="v-stack gap-2 text-center ">
+                      {%- if title_main != blank -%}
+                        <p class="h6">{{ title_main }}</p>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+              {% endfor %}
+            </div>
+          {%- when 'custom_vrt_selector' -%}
+            {% render 'custom_vrt_selector_products',
+              product: product,
+              settings: block.settings,
+              block: block
+            %}
+          {%- when 'show_payment_icons' -%}
+            {% if block.settings.payment_icons %}
+              <ul class="payment-methods unstyled-list payment-methods-product" style='margin-bottom: {{ block.settings.padding_bottom }}px'>
+                {%- for type in shop.enabled_payment_types -%}
+                  <li>{{- type | payment_type_svg_tag -}}</li>
+                {%- endfor -%}
+              </ul>     
+            {% endif %}
+          {%- when 'warranty' -%}
+            {% if block.settings.show_sticky_button %}
+              {%- render 'warranty' -%}
+            {%endif %}
+          {%- when 'buy_buttons' -%} 
+            {%- render 'buy-buttons',
+                product: product,
+                form_id: product_form_id,
+                show_payment_button: block.settings.show_payment_button,
+                show_gift_card_recipient: block.settings.show_gift_card_recipient,
+                atc_button_background: block.settings.atc_button_background,
+                atc_button_text_color: block.settings.atc_button_text_color,
+                payment_button_background: block.settings.payment_button_background,
+                payment_button_text_color: block.settings.payment_button_text_color,
+                show_sticky_button: block.settings.show_sticky_button,
+                context: context,
+                hide_sold_out_variants: hide_sold_out_variants,
+                selector_style: selector_style,
+                swatch_selector_style: swatch_selector_style,
+                id_p: "VariantNone",
+                variant_image_options: variant_image_options,
+                size_chart_page: size_chart_page
+            -%}
+            
+             {% comment %} <script>
+              document.addEventListener('DOMContentLoaded', function () {
+                let selectedWarrantyId = '';
+                
+                document.body.addEventListener('change', function (e) {
+                  const select = e.target.closest('.cps_warranty');
+                  if (select) {
+                    selectedWarrantyId = select.value || '';
+                  }
+                });
+                
+                const forms = document.querySelectorAll('form[action="/cart/add"], form.shopify-product-form'); 
+                
+                forms.forEach(form => {
+                  form.addEventListener('submit', function (e) {
+                    
+                    const variantIdInput = form.querySelector('select[name="id"], input[name="id"]');
+                    const selectedVariantId = variantIdInput?.value;
+                    
+                    if (!selectedVariantId) {
+                      return;
+                    }
+                    
+                    const selectedOption = form.querySelector(`option[value="${selectedVariantId}"]`);
+                    if (selectedOption && selectedOption.textContent.includes('###')) {
+                      return;
+                    }
+                    
+                    const quantityInput = form.querySelector('.quantity-selector__input-wrapper input') 
+                            || document.querySelector('.quantity-selector__input-wrapper input');
+
+                    const quantity = quantityInput ? Math.max(1, parseInt(quantityInput.value)) : 1;
+                            
+                    const items = [];
+                    
+                    if (selectedWarrantyId && selectedWarrantyId !== '') {
+                      items.push({ id: selectedWarrantyId, quantity: 1 });
+                    }
+                    if (items.length === 1) {
+                      fetch('/cart/add.js', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ items })
+                      })
+                      .then(res => {
+                        if (!res.ok) throw new Error("Помилка запиту");
+                        return res.json();
+                      })
+                      .then(() => {
+                        return fetch("/cart.js", {
+                          headers: { "Accept": "application/json" }
+                        });
+                      })
+                      .then(res => res.json())
+                      .then(cart => {
+                        const event = new CustomEvent("cart:refresh", { detail: cart });
+                        document.dispatchEvent(event);
+                        const cartDrawer = document.querySelector("cart-drawer-component");
+                        if (cartDrawer?.hasAttribute("auto-open")) {
+                          cartDrawer.open();
+                        }
+                        {% comment %} const cartDrawerButton = document.querySelector('[aria-controls="cart-drawer"]');
+                        if (cartDrawerButton) {
+                          cartDrawerButton.click();
+                        } {% endcomment %}
+                      })
+                      .catch(err => {
+                        console.log('Сталася помилка при додаванні товару.');
+                      }); 
+                    }
+                  }, true);
+                });
+              });
+            </script> {% endcomment %}
+            <script>
+{% comment %} document.addEventListener('DOMContentLoaded', function () {
+    let selectedWarrantyId = '';
+    
+    document.body.addEventListener('change', function (e) {
+        const select = e.target.closest('.cps_warranty');
+        if (select) {
+            selectedWarrantyId = select.value || '';
+        }
+    });
+
+    const forms = document.querySelectorAll('form[action="/cart/add"], form.shopify-product-form');
+    
+    forms.forEach(form => {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const variantIdInput = form.querySelector('select[name="id"], input[name="id"]');
+            const selectedVariantId = variantIdInput?.value;
+            
+            if (!selectedVariantId) {
+                return;
+            }
+
+            const items = [{ id: selectedVariantId, quantity: 1 }];
+            
+            const recommendedProducts = JSON.parse(localStorage.getItem('recommendedProducts')) || [];
+
+            if (recommendedProducts.length > 0) {
+              console.log('Recommended products has value',);
+                const recommendedItems = recommendedProducts.map(variantId => ({ id: variantId, quantity: 1 }));
+
+                fetch('/cart/add.js', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ items: recommendedItems })
+                })
+                .then(res => {
+                    if (!res.ok) throw new Error('Error adding recommended products to cart');
+                    return res.json();
+                })
+                .then(cart => {
+                      console.log('Recommended products added to cart......:', cart);
+                    return fetch('/cart.js', { headers: { 'Accept': 'application/json' } });
+                })
+                .then(res => res.json())
+                .then(() => {
+                  console.log('Recommended products added to cart:',);
+                    addMainProductToCart(items);
+                })
+                .catch(err => {
+                    console.error('Error adding recommended products:', err);
+                });
+            } else {
+                addMainProductToCart(items);
+            }
+        }, true);
+    }); {% endcomment %}
+
+    // Function to add the main product to the cart
+    function addMainProductToCart(items) {
+        let selectedWarrantyId = ''; 
+          document.body.addEventListener('change', function (e) {
+            const select = e.target.closest('.cps_warranty');
+            if (select) {
+              selectedWarrantyId = select.value || '';
+              }
+            });
+                
+                const forms = document.querySelectorAll('form[action="/cart/add"], form.shopify-product-form'); 
+                
+                forms.forEach(form => {
+                  form.addEventListener('submit', function (e) {
+                    
+                    const variantIdInput = form.querySelector('select[name="id"], input[name="id"]');
+                    const selectedVariantId = variantIdInput?.value;
+                    
+                    if (!selectedVariantId) {
+                      return;
+                    }
+                    
+                    const selectedOption = form.querySelector(`option[value="${selectedVariantId}"]`);
+                    if (selectedOption && selectedOption.textContent.includes('###')) {
+                      return;
+                    }
+                    
+                    const quantityInput = form.querySelector('.quantity-selector__input-wrapper input') 
+                            || document.querySelector('.quantity-selector__input-wrapper input');
+
+                    const quantity = quantityInput ? Math.max(1, parseInt(quantityInput.value)) : 1;
+                            
+                    const items = [];
+                    
+                    if (selectedWarrantyId && selectedWarrantyId !== '') {
+                      items.push({ id: selectedWarrantyId, quantity: 1 });
+                    }
+                    if (items.length === 1) {
+                      fetch('/cart/add.js', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ items })
+                      })
+                      .then(res => {
+                        if (!res.ok) throw new Error("Помилка запиту");
+                        return res.json();
+                      })
+                      .then(() => {
+                        console.log('Main products added to cart.....:', cart);
+                        return fetch("/cart.js", {
+                          headers: { "Accept": "application/json" }
+                        });
+                      })
+                      .then(res => res.json())
+                      .then(cart => {
+                        const event = new CustomEvent("cart:refresh", { detail: cart });
+                        document.dispatchEvent(event);
+                        const cartDrawer = document.querySelector("cart-drawer-component");
+                        if (cartDrawer?.hasAttribute("auto-open")) {
+                          cartDrawer.open();
+                        }
+                        {% comment %} const cartDrawerButton = document.querySelector('[aria-controls="cart-drawer"]');
+                        if (cartDrawerButton) {
+                          cartDrawerButton.click();
+                        } {% endcomment %}
+                      })
+                      .catch(err => {
+                        console.log('Сталася помилка при додаванні товару.');
+                      }); 
+                    }
+                  }, true);
+                });
+    }
+});
+</script>
 
 
           {%- when 'pickup_availability' -%}
@@ -551,13 +947,20 @@ Supported variables
             {%- endif -%}
         {%- endcase -%}
       {%- endcapture -%}
-      
+
       {%- if allow_block_group and inside_block_group_context == false -%}
         {%- assign inside_block_group_context = true -%}
         <div class="product-info__block-group {{ block_group_class }}" data-group-type="{{ block_group_name }}">
       {%- endif -%}
 
-      <div class="product-info__block-item" data-block-id="{{ block.id }}" data-block-type="{{ block.type | replace: '_', '-' }}" {% unless block.type == '@app' or block.type == 'accordion' %}{{ block.shopify_attributes }}{% endunless %}>
+      <div
+        class="product-info__block-item"
+        data-block-id="{{ block.id }}"
+        data-block-type="{{ block.type | replace: '_', '-' }}"
+        {% unless block.type == '@app' or block.type == 'accordion' %}
+          {{- block.shopify_attributes -}}
+        {% endunless %}
+      >
         {{- block_content -}}
       </div>
 
@@ -582,54 +985,3 @@ Supported variables
     {%- endform -%}
   {%- endunless -%}
 </safe-sticky>
-<style>
-
-.label {
-  display: inline-block;
-  padding: 8px 15px;
-  font-size: 11px;
-  text-transform: uppercase;
-  border-radius: 2px;
-}
-
-
-.label--sold-out,
-.label--unavailable {
-  color: #ffffff;
-
-}
-
-.label--on-sale {
-  color: #ffffff;
- background: #dc4c40;
-}
-
-.label--custom {
-  color: #ffffff;
-  background: #dc4c40;
-  font-family: 'Open Sans';
-}
-
-
-.product-meta__labels {
-  margin-top: 12px;
-  margin-bottom: 12px;
-}
-
-.product-meta__labels:not(:empty) {
-  margin-top: 12px;
-}
-
-@media screen and (min-width: 500px) {
-  .label {
-    padding: 8px 15px;
-    font-size: 12px;
-  }
-}
-
-@media screen and (min-width: 768px) {
-  .label {
-    font-size: 13px;
-  }
-}
-</style>

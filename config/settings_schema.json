@@ -1,21 +1,9 @@
 [
-{
-  "name": "Catalog Mode Settings",
-  "settings": [
-    {
-      "type": "checkbox",
-      "id": "catalog_mode",
-      "label": "Enable Catalog Mode - In catalog mode, no cart-related features are displayed. This even overrides individual options such as the \"Add to cart\" button on listings, or the \"Buy buttons\" block on the product page.",
-      "default": false
-    }
-  ]
-}
-,
   {
     "name": "theme_info",
     "theme_name": "Prestige",
     "theme_author": "Maestrooo",
-    "theme_version": "10.7.0",
+    "theme_version": "10.10.0",
     "theme_documentation_url": "https://support.maestrooo.com/",
     "theme_support_url": "https://support.maestrooo.com/article/203-contact-us"
   },
@@ -460,6 +448,18 @@
         "label": "t:theme_settings.color_swatch.configuration",
         "placeholder": "Red:#ff0000\nGreen:#00ff00\nBlue:#0000ff",
         "info": "t:theme_settings.color_swatch.configuration_info"
+      }
+    ]
+  },
+  {
+    "name": "t:theme_settings.variant_color_order.name",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "variant_color_order",
+        "label": "Variant color order",
+        "default": "[ { \"color\": \"Black\", \"position\": 1 }, { \"color\": \"White\", \"position\": 2 }, { \"color\": \"Green\", \"position\": 3 }, { \"color\": \"Yellow\", \"position\": 4 }, { \"color\": \"Red\", \"position\": 5 } ]",
+        "info": "Enter the color order in the following format: [ {\"color\": \"ColorName\", \"position\": 1}, {...} ]"
       }
     ]
   },

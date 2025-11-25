@@ -28,7 +28,18 @@ Supported variables
 * focusable: if set to false, a tabindex="-1" is added to ensure the button is not focusable
 * block: an optional block to output theme editor attributes
 {%- endcomment -%}
+<style>
 
+  
+a.button.main-hover-button-banner:hover{
+  border: 1px solid rgb(200, 40, 30) !important;
+}
+a.button.main-hover-button-banner:hover{
+  background: rgb(200, 40, 30) !important;
+  border: 1px solid rgb(200, 40, 30) !important;
+  color: white !important;
+}
+</style>
 {% liquid
   capture class_attribute
     if style == 'link'
@@ -37,7 +48,7 @@ Supported variables
       echo 'button'
 
       if size != blank and size != 'base'
-        echo ' button-' | append: size
+        echo ' button--' | append: size
       endif
 
       if style == 'outline'
@@ -50,6 +61,13 @@ Supported variables
 
       if stretch
         echo ' w-full'
+      endif
+      
+      if gradient_button
+        echo 'button--gradient'
+      endif
+      if hover_class
+        echo ' ' | append: hover_class
       endif
     endif
   endcapture
@@ -122,7 +140,7 @@ Supported variables
 {%- endcapture -%}
 
 {%- if href != blank -%}
-  <a {{ attributes }} {{ block.shopify_attributes }}>
+  <a  {{ attributes }} {{ block.shopify_attributes }}>
     {{- button_content -}}
   </a>
 {%- else -%}

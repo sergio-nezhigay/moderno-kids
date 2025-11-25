@@ -18,7 +18,86 @@ Supported variables
 * payment_button_background: the color of the dynamic payment button
 * form_id: if specified, define the form ID linked to this input
 {%- endcomment -%}
-
+{%- for option in product.options_with_values -%}
+  {%- if option.name == 'Color' -%}
+    {% assign color-bottom-main = true %}
+  {% endif %}
+{% endfor %}
+<style>
+.container-button-main-bottom{
+  position: fixed;
+  bottom: 20px;
+  z-index: 99;
+  width: 100%;
+  left: auto;
+  right: 20px;
+  background: white;
+  max-width: 500px;
+  {% comment %} border-top: 1px solid; {% endcomment %}
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px 15px 30px;
+  gap: 26px;
+  justify-content: flex-end;
+  opacity: 0;        
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px;
+}
+.container-button-main-bottom.active {
+  opacity: 1;      
+  pointer-events: auto;
+}
+.container-button-main-bottom.color-bottom-main{
+  justify-content: space-between;
+}
+.container-button-main-bottom button.button.w-full{
+  width: 80%;
+  max-width: 500px;
+}
+.container-image-text-product{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.container-image-text-product .main-image-picker{
+  width: 25px;
+}
+.container-image-text-product .main-text-image{
+  font-size: 15px;
+}
+.disabled-button-bottom{
+  display: none !important;
+}
+@media (max-width: 767px){
+  .container-button-main-bottom{
+    justify-content: space-between;
+    height: 90px;
+    max-width: 100%;
+    right: 0;
+    bottom: 0;
+  }
+  .container-button-main-bottom button.button.w-full{
+    max-width: 460px;
+  }
+  .container-image-text-product .main-text-image{
+    font-size: 14px;
+  }
+}
+@media(max-width: 481px){
+  .container-button-main-bottom{
+    padding: 0 10px;
+  }
+  .container-button-main-bottom button.button.w-full{
+    max-width: 65%;
+    width: 65%;
+  }
+}
+.main_image-product{
+  width: 70px;
+}
+</style>
 {%- if product != blank -%}
   {%- liquid
     assign variant_picker_block = section.blocks | where: 'type', 'variant_picker' | first
@@ -78,16 +157,50 @@ Supported variables
             </div>
           </gift-card-recipient>
         {%- endif -%}
-
+      
+        
         <buy-buttons class="buy-buttons {% if show_payment_button %}buy-buttons--has-dynamic{% endif %}" form="{{ form_id }}">
           {%- if product.selected_or_first_available_variant.available == false or show_payment_button and atc_button_background == blank and atc_button_text_color == blank -%}
             {%- assign atc_button_style = 'outline' -%}
           {%- else -%}
             {%- assign atc_button_style = 'solid' -%}
           {%- endif -%}
-
+          <div class="container-button-main-bottom  {% if color-bottom-main %}color-bottom-main{% endif %} {% unless show_sticky_button %} disabled-button-bottom {% endunless %}">
+            {%- render 'variant-picker-bottom',
+              product: product,
+              form_id: form_id,
+              context: context,
+              hide_sold_out_variants: hide_sold_out_variants,
+              selector_style: selector_style,
+              swatch_selector_style: swatch_selector_style,
+              id_p: "VariantNone",
+              variant_image_options: variant_image_options,
+              size_chart_page: size_chart_page 
+            -%}
+            {{ product.featured_image | image_url: width: product.featured_image.width | image_tag: class: "main_image-product"  }}
+            {%- render 'button', content: button_content, type: 'submit', disabled: button_disabled, style: atc_button_style, background: atc_button_background, text_color: atc_button_text_color, stretch: true -%}
+          </div>
           {%- render 'button', content: button_content, type: 'submit', disabled: button_disabled, style: atc_button_style, background: atc_button_background, text_color: atc_button_text_color, stretch: true -%}
-
+          {%- for block in section.blocks -%}
+            {% if block.settings.image_mian != blank or block.settings.text_main != blank %}
+              <div class="container-image-text-product">
+                {% if block.settings.image_mian != blank %}
+                  {{ block.settings.image_mian | image_url: width: block.settings.image_mian.width | image_tag: class: "main-image-picker" }}
+                {% endif %}
+                {% if block.settings.text_main != blank %}
+                  <div class="main-text-image">{{ block.settings.text_main }}</div>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+          <div>
+            {% if text_with_img.image_mian != blank %}
+              {{ text_with_img.image_mian | image_url: width: text_with_img.image_mian.width | image_tag  }}
+            {% endif %}
+            {% if text_with_img.text_main != blank %}
+              <div>{{ text_with_img.text_main }}</div>
+            {% endif %}
+          </div>
           {%- if show_payment_button -%}
             {{- form | payment_button -}}
 
@@ -117,3 +230,5 @@ Supported variables
     {%- render 'button', content: button_content, type: 'submit', background: variant_picker_block.settings.atc_button_background, text_color: variant_picker.settings.atc_button_text_color, stretch: true -%}
   </buy-buttons>
 {%- endif -%}
+
+

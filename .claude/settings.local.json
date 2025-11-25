@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(shopify version:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

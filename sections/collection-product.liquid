@@ -1,0 +1,167 @@
+<style>
+.collections-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+  margin-bottom: 30px;
+  gap: 31px;
+  padding: 0 70px;
+}
+.swiper-button-prev:after, .swiper-rtl .swiper-button-next:after,
+.swiper-button-next:after, .swiper-rtl .swiper-button-prev:after,
+div.swiper-main-collection-list{
+  display: none;
+}
+.collections-grid .collection-item{
+  margin: 0 auto;
+}
+.main-title-collction-slider{
+  font-size: 14px;
+}
+.swiper-main-collection-list  .swiper-button-prev svg{
+  transform: rotate(180deg);
+}
+.swiper-main-collection-list  .swiper-button-prev svg,
+.swiper-main-collection-list .swiper-button-next svg{
+  width: 20px;
+}
+.swiper-main-collection-list  .swiper-button-prev,
+.swiper-main-collection-list .swiper-button-next{
+  background: white;
+  color: black;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+@media(max-width: 1439px){
+  .collections-grid{
+    gap: 20px;
+    padding: 0 27px;
+  }
+  .collections-grid .collection-item h3{
+    font-size: 14px;
+  }
+}
+@media(max-width: 1023px){
+  div.swiper-main-collection-list{
+    display: block;
+    width: 95%;
+    padding-bottom: 30px;
+  }
+  .collections-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 30px;
+    margin-bottom: 30px;
+  }
+  .main-desktop-products{
+    display: none;
+  }
+}
+@media(max-width: 767px){
+  .collections-grid .collection-item {
+    width: 150px;
+  }
+  .collections-grid .collection-item h3 {
+    font-size: 15px;
+  }
+}
+</style>
+{% if collection.handle == 'ride-on-toys' %}
+  <section class='main-desktop-products'>
+    {% if section.settings.collection_list != blank %}
+      <div class="collections-grid">
+        {% for collection in section.settings.collection_list %}
+          <div class="collection-item">
+            <a href="{{ collection.url }}">
+              {% if collection.products.size > 0 %}
+                {% assign first_product = collection.products.first %}
+                {% if first_product.featured_image %}
+                  <img src="{{ first_product.featured_image | img_url: 'medium' }}" alt="{{ first_product.title }}">
+                {% endif %}
+              {% endif %}
+              <h3>{{ collection.title }}</h3>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+  <div class="swiper mySwiper swiper-main-collection-list">
+    <div class="swiper-wrapper">
+      {% if section.settings.collection_list != blank %}
+        {% for collection in section.settings.collection_list %}
+          <div class="collection-item swiper-slide">
+            <a href="{{ collection.url }}">
+              {% if collection.products.size > 0 %}
+                {% assign first_product = collection.products.first %}
+                {% if first_product.featured_image %}
+                  <img src="{{ first_product.featured_image | img_url: 'medium' }}" alt="{{ first_product.title }}">
+                {% endif %}
+              {% endif %}
+              <h3 class="main-title-collction-slider">{{ collection.title }}</h3>
+            </a>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+    
+    <div class="swiper-button-next">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="swiper-button-prev">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+    
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
+  />
+    
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script>
+    const swiper = new Swiper('.mySwiper', {
+      slidesPerView: 2,     
+      spaceBetween: 20,
+      loop: false,
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 5
+        },
+        425:{
+          slidesPerView: 3
+        }
+      }
+    });
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Collections",
+  "settings": [
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "Collections",
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collections"
+    }
+  ]
+}
+{% endschema %}

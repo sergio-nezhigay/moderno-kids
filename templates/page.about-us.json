@@ -1,0 +1,38 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "xs"
+      }
+    },
+    "about_us_FJVmWN": {
+      "type": "about-us",
+      "name": "About us",
+      "settings": {
+        "main_title": "<h1>About Us</h1>",
+        "main_image": "shopify://shop_images/Lamborghini-Aventador-24V-Kids-Ride-On-Car-Truck-with-RC-Parental-Remote_60558d1e-5581-4a41-bffa-408928ff26ae.jpg",
+        "main_text": "<p>Welcome to Moderno Kids!... Where latest innovations in design and technology are fused with 100% pure fun, creating unique products you will not find anywhere else!</p><p>At Moderno Kids, we believe childhood deserves nothing less than extraordinary. We seamlessly blend cutting-edge design with innovative technology to create uniquely joyful products you simply won't find elsewhere.</p><p>Our carefully curated collection features educational, developmental, and entertaining items designed with your little ones in mind. Each Moderno Kids product delivers the perfect balance of safety, comfort, reliability, and pure fun.</p><p>What truly sets us apart? Every purchase includes lifetime phone support — a commitment to service unmatched by competitors in the market.</p><p>Have questions or need guidance finding the perfect product for your child? Our dedicated team is just a phone call away at <a href=\"tel:(858) 256-7890\" title=\"tel:(858) 256-7890\">(858) 256-7890</a>.</p><p>We're available Monday through Friday, 10am to 6pm EST (closed on major holidays).</p><p>Welcome to the Moderno Kids family — Here innovation meets imagination!</p>",
+        "image_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "about_us_FJVmWN"
+  ]
+}

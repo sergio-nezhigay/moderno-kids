@@ -1,0 +1,217 @@
+.main-section-reviews{
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.reviews-heading{
+  text-align: center;
+  padding-bottom: 30px;
+}
+.main-verified-review:after{
+  content: ' \e904 Verified Buyer';
+  font-family: 'stamped-font', "Instrument Sans", sans-serif;
+  color: #1cc286;
+  word-spacing: -5px;
+  font-weight: bold;
+  padding-left: 12px;
+}
+.review-author{
+  padding-top: 5px;
+}
+ul.stars{
+  margin-inline-start: 0;
+  display: flex; 
+}
+.main-top-container-reviews.container ul.stars{
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.main-top-container-reviews{
+  display: flex; 
+  padding-bottom: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin-bottom: 40px;
+  padding: 30px;
+  background: #f8f8f8;
+  border-radius: 2px;
+}
+ul.stars li{
+  padding-inline-start: 0;
+  list-style-type: none;
+  display: flex;
+  align-items: center;
+}
+.rating-number{
+  font-family: var(--heading-font-family);
+  font-size: 3rem;
+  font-weight: 300;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+.reviews-count{
+  font-size: 0.9rem;
+  color: #999999;
+  font-weight: 300;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  font-family: var(--heading-font-family);
+}
+.container-fullName-revies{
+  font-family: var(--heading-font-family);
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+}
+.review-image{
+  display: flex;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+.review-image img{
+  object-fit: cover;
+}
+.main-rainting-review ul.stars{
+  gap: 6px
+}
+.main-rainting-review svg{
+  width: 14px;
+  height: 14px;
+}
+.main-container-info-reviews{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.container-top-reviews-product{
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.main-title-review-product{
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+  font-family: var(--heading-font-family);
+}
+.review-meta{
+  display: flex;
+  justify-content: space-between; 
+}
+.reviews-list{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+.review-title{
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: bold;
+  padding: 7px 0;
+}
+.review-text{
+  color: #777;
+}
+.review-description{
+  font-family: var(--heading-font-family);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #555555;
+  font-weight: 300;
+  margin-bottom: 15px;
+}
+.main-verified-review-product{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: #4caf50;
+  margin-top: 12px;
+  font-weight: 400;
+}
+.review-text{
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+}
+.review-author strong{
+  font-family: var(--heading-font-family);
+  color: grey;
+  font-weight: bold;
+  font-size: 14px;
+}
+.review-date{
+  font-family: var(--heading-font-family);
+  font-size: 0.8rem;
+  color: #999999;
+  font-weight: 300;
+
+}
+.main-image-review-product{
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover; 
+}
+.reviews-list article{
+  background: #f8f8f8;
+  padding: 30px;
+  border-radius: 2px;
+}
+.main-image-review-name{
+  font-family: var(--heading-font-family);
+  font-weight: bold;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 1rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+@media(max-width: 1439px){
+  .reviews-list{
+    column-gap: 30px;   
+  }
+}
+.reviews-list.container{
+  display: none;
+}
+@media(min-width: 769px){ 
+  .reviews-list.container{
+    display: grid;
+  }
+  .swiper.main-swiper-review-mob{
+    display: none;
+  }
+  .reviews-list{
+    gap: 25px;
+    grid-template-columns: 1fr;
+  } 
+}
+@media(min-width: 805px){
+  .reviews-list{
+    grid-template-columns: 1fr 1fr;
+  } 
+}
+@media(min-width: 1180px){
+  .reviews-list{
+    grid-template-columns: 1fr 1fr 1fr ;
+  } 
+}
+@media(max-width: 768px){
+  .review-item.swiper-slide{
+    padding: 25px;
+    background: #f8f8f8;
+    padding: 30px;
+    border-radius: 2px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+}

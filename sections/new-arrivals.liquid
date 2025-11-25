@@ -1,0 +1,44 @@
+<section>
+{% comment %} {% for product in collections.all.products %}
+    {% if product.tags contains '__label:New Release' %}
+  {{ product.title }}
+  {% endif %}
+{% endfor %} {% endcomment %}
+{% comment %} {% for product in collections.all.products %}
+  <div class="product-item">
+    <h2>{{ product.title }}</h2>
+    <p>Ціна: {{ product.price | money }}</p>
+    <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.title }}">
+  </div>
+{% endfor %} {% endcomment %}
+
+
+
+
+    {% comment %} {% for product in all_products %}
+  {% assign p = all_products[product] %}
+  {% if p.tags contains '__label:New Release' %}
+    <div class="product-item">
+      <h3>{{ p.title }}</h3>
+      <a href="{{ p.url }}">
+        <img src="{{ p.featured_image | img_url: 'medium' }}" alt="{{ p.title }}">
+      </a>
+    </div>
+  {% endif %}
+{% endfor %} {% endcomment %}
+
+    {% comment %} <div>LOREM</div> {% endcomment %}
+</section>
+{% schema %}
+{
+    "name": "New arrivals",
+    "settings": [
+        
+    ],
+    "presets": [
+        {
+            "name": "New arrivals"
+        }
+    ]
+}
+{% endschema %}

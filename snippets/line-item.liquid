@@ -32,11 +32,20 @@ Supported variables
       {%- endif -%}
 
       <div class="v-stack justify-items-start gap-1">
-        {%- if line_item.url != blank -%}
-          <a href="{{ line_item.url }}" class="{{ text_class }}">{{ line_item.product.title | default: line_item.title }}</a>
-        {%- else -%}
-          <p class="{{ text_class }}">{{ line_item.product.title | default: line_item.title }}</p>
-        {%- endif -%}
+{%- if line_item.url != blank and line_item.product.template_suffix == 'cps' -%}
+  <a href="/" class="{{ text_class }}">
+    {{ line_item.product.title | default: line_item.title }}
+  </a>
+{%- elsif line_item.url != blank -%}
+  <a href="{{ line_item.url }}" class="{{ text_class }}">
+    {{ line_item.product.title | default: line_item.title }}
+  </a>
+{%- else -%}
+  <p class="{{ text_class }}">
+    {{ line_item.product.title | default: line_item.title }}
+  </p>
+{%- endif -%}
+
 
         {%- render 'price-list', line_item: line_item, context: 'line_item' -%}
       </div>
@@ -93,7 +102,14 @@ Supported variables
         <ul class="v-stack justify-items-start gap-1 unstyled-list" role="list">
           {%- for discount_allocation in line_item.line_level_discount_allocations -%}
             <li class="discount-badge text-xs">
-              {%- render 'icon' with 'discount', width: 12 -%} {{ discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money }})
+              {%- render 'icon' with 'discount', width: 12 -%}
+              {{ discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money }})
+
+              {%- if section.settings.allow_discount_application and discount_allocation.discount_application.type != '' -%}
+                <cart-discount-remove-button discount-code="{{ discount_allocation.discount_application.title }}" class="h-stack align-center">
+                  <button type="button">{%- render 'icon' with 'close', width: 8 -%}</button>
+                </cart-discount-remove-button>
+              {%- endif -%}
             </li>
           {%- endfor -%}
         </ul>

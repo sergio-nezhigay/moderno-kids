@@ -1,27 +1,107 @@
 {%- comment -%}
-----------------------------------------------------------------------------------------------------------------------
-PRODUCT CARD COMPONENT
-----------------------------------------------------------------------------------------------------------------------
+  ----------------------------------------------------------------------------------------------------------------------
+  PRODUCT CARD COMPONENT
+  ----------------------------------------------------------------------------------------------------------------------
 
-This component is used in collection and featured collection to render a single product as a card
+  This component is used in collection and featured collection to render a single product as a card
 
-********************************************
-Supported variables
-********************************************
+  ********************************************
+  Supported variables
+  ********************************************
 
-* product: the product to render
-* stacked: define if the product is stacked or not on mobile
-* reveal: if set to true, the card will be revealed on scroll through animation
-* position: the position of the card in the list. If specified, the theme will eagerly load the first 3 cards images
-* show_badges: show or not the badges (default to true if nothing is set).
-* show_rating: show or not the rating. If nothing is set, the theme uses the default product card setting
-* show_vendor: show or not the vendor. If nothing is set, the theme uses the default product card setting
-* show_quick_buy: show or not the quick buy (which open a modal if the product contains more than 1 choice)
-* show_secondary_image: show or not the secondary media on hover. If nothing is set, the theme uses the default product card setting
-* show_swatches: show or not the swatches. The swatch type is inferred from setting, and will default to true if nothing is set.
-* hide_product_information: if set to true, all content (vendor, badge, title...) are not rendered, to create image-based grid
-* quick_buy_context: a unique text to dissociate quick buy if the same product is embedded multiple times
+  * product: the product to render
+  * stacked: define if the product is stacked or not on mobile
+  * reveal: if set to true, the card will be revealed on scroll through animation
+  * position: the position of the card in the list. If specified, the theme will eagerly load the first 3 cards images
+  * show_badges: show or not the badges (default to true if nothing is set).
+  * show_rating: show or not the rating. If nothing is set, the theme uses the default product card setting
+  * show_vendor: show or not the vendor. If nothing is set, the theme uses the default product card setting
+  * show_quick_buy: show or not the quick buy (which open a modal if the product contains more than 1 choice)
+  * show_secondary_image: show or not the secondary media on hover. If nothing is set, the theme uses the default product card setting
+  * show_swatches: show or not the swatches. The swatch type is inferred from setting, and will default to true if nothing is set.
+  * hide_product_information: if set to true, all content (vendor, badge, title...) are not rendered, to create image-based grid
+  * quick_buy_context: a unique text to dissociate quick buy if the same product is embedded multiple times
 {%- endcomment -%}
+<style>
+    .main-tag-best-sellers{
+      position: absolute;
+      z-index: 99;
+      left: 6px;
+      background: black;
+      color: white;
+      font-size: 12px;
+      top: 6px;
+      padding: 1px 9px;
+    }
+
+    .main-color_image-container.hidden {
+      display: none;
+    }
+
+    .main-color_image{
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 1px solid #ccc;
+      display: inline-block;
+      cursor: pointer;
+      box-sizing: border-box;
+    }
+
+    .container-variants-product-image{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .main-color_image-container.active .main-color_image{
+      border: 2px solid #000;
+    }
+
+    .show-more-btn{
+      width: 40px;
+      height: 40px;
+      border: 1px solid black;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .main-color-label {
+      font-size: 10px;
+      text-align: center;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .main-color_image.color-gray        { background-color: #808080; }
+    .main-color_image.color-black       { background-color: #000000; }
+    .main-color_image.color-white       { background-color: #ffffff; }
+    .main-color_image.color-red         { background-color: #ff0000; }
+    .main-color_image.color-blue        { background-color: #005bff; }
+    .main-color_image.color-pink        { background-color: #ffc0cb; }
+    .main-color_image.color-desert-tan  { background-color: #d8c3a5; }
+    .main-color_image.color-gold        {background-color: #FFD700;}
+    .main-color_image.color-orange      { background-color: #ff8a00; }
+    .main-color_image.color-deep-pink   { background-color: #ff1493; }
+    .main-color_image.color-rose-pink   { background-color: #ff66b2; }
+    .main-color_image.color-green       { background-color: #008000; }
+    .main-color_image.color-cherry-red  { background-color: #d50032; }
+    .main-color_image.color-fine-rescue { background-color: #e60000; }
+    .main-color_image.color-olive-green { background-color: #556b2f; }
+    .main-color_image.color-spider-red  { background-color: #d32f2f; }
+    .main-color_image.color-spider-blue { background-color: #1976d2; }
+    .main-color_image.color-spider-black{ background-color: #212121; }
+    .main-color_image.color-yellow      { background-color: #ffeb3b; }
+    .main-color_image.color-purple      { background-color: #800080; } 
+  .main-color_image.color-unknown     { background: repeating-linear-gradient(
+    45deg,
+    #eee,
+    #eee 4px,
+    #ddd 4px,
+    #ddd 8px
+  ); }
+</style>
 
 {%- liquid
   if hide_product_information
@@ -40,19 +120,34 @@ Supported variables
     assign show_quick_buy = show_quick_buy | default: settings.show_quick_buy, allow_false: true
     assign show_title = true
     assign show_prices = true
-if product.available == false
-  assign show_prices = false
-endif
     assign show_secondary_image = show_secondary_image | default: settings.show_secondary_image, allow_false: true
     assign show_swatches = show_swatches | default: true, allow_false: true
   endif
 -%}
+{% assign monthly_deals = collections['monthly-deals'].products %}
+{% assign product_in_deals = false %}
 
-<product-card class="product-card" {% if reveal %}reveal-on-scroll="true"{% endif %} handle="{{ product.handle | escape }}">
+{% for deal_product in monthly_deals %}
+  {% if deal_product.handle == product.handle %}
+    {% assign product_in_deals = true %}
+  {% endif %}
+{% endfor %}
+
+<product-card
+  class="product-card"
+  {% if reveal %}
+    reveal-on-scroll="true"
+  {% endif %}
+  handle="{{ product.handle | escape }}"
+>
+  {% if product_in_deals %}
+    <div class="main-tag-best-sellers">BEST SELLERS</div>
+  {% endif %}
+
   {%- comment -%}
-  --------------------------------------------------------------------------------------------------------------------
-  PRODUCT MEDIA
-  --------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------
+    PRODUCT MEDIA
+    --------------------------------------------------------------------------------------------------------------------
   {%- endcomment -%}
 
   {%- if product.media.size > 0 -%}
@@ -71,22 +166,31 @@ endif
         {%- endcapture -%}
 
         {%- liquid
-          assign main_media_loading_strategy = nil
-          
+          assign main_media_loading_strategy = null
+
           if section.index > 3 or position > 3
             assign main_media_loading_strategy = 'lazy'
           endif
         -%}
 
         {%- capture main_image_classes -%}product-card__image product-card__image--primary {% if settings.product_image_aspect_ratio contains 'crop' %}object-cover{% endif %} aspect-{{ settings.product_image_aspect_ratio | split: '_' | first }}{%- endcapture -%}
-        {{- product.featured_media | image_url: width: product.featured_media.width | image_tag: loading: main_media_loading_strategy, sizes: sizes, widths: '200,300,400,500,600,700,800,1000,1200,1400,1600,1800', draggable: 'false', class: main_image_classes -}}
+        {{-
+          product.featured_media
+          | image_url: width: product.featured_media.width
+          | image_tag:
+            loading: main_media_loading_strategy,
+            sizes: sizes,
+            widths: '200,300,400,500,600,700,800,1000,1200,1400,1600,1800',
+            draggable: 'false',
+            class: main_image_classes
+        -}}
 
         {%- liquid
           if show_secondary_image and product.media.size > 1
             assign next_media = product.media[product.featured_media.position] | default: product.media[1]
 
             if next_media != blank
-             echo next_media | image_url: width: next_media.width | image_tag: class: 'product-card__image product-card__image--secondary', loading: 'lazy', fetchpriority: 'low', sizes: sizes, widths: '200,300,400,500,600,700,800,1000,1200,1400,1600,1800', draggable: 'false'
+              echo next_media | image_url: width: next_media.width | image_tag: class: 'product-card__image product-card__image--secondary', loading: 'lazy', fetchpriority: 'low', sizes: sizes, widths: '200,300,400,500,600,700,800,1000,1200,1400,1600,1800', draggable: 'false'
             endif
           endif
         -%}
@@ -113,7 +217,11 @@ endif
             {%- render 'icon' with 'plus' -%}
           </button>
 
-          <quick-buy-modal handle="{{ product.handle }}?variant={{ product.selected_or_first_available_variant.id }}" class="quick-buy-modal modal" id="{{ quick_buy_id }}">
+          <quick-buy-modal
+            handle="{{ product.handle }}?variant={{ product.selected_or_first_available_variant.id }}"
+            class="quick-buy-modal modal"
+            id="{{ quick_buy_id }}"
+          >
           </quick-buy-modal>
         {%- endif -%}
       {%- endif -%}
@@ -121,9 +229,9 @@ endif
   {%- endif -%}
 
   {%- comment -%}
-  --------------------------------------------------------------------------------------------------------------------
-  PRODUCT INFO
-  --------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------
+    PRODUCT INFO
+    --------------------------------------------------------------------------------------------------------------------
   {%- endcomment -%}
 
   <div class="product-card__info empty:hidden">
@@ -143,10 +251,55 @@ endif
         {%- if show_title or show_prices -%}
           <div class="v-stack justify-items-center gap-1">
             {%- if show_title -%}
-              <a href="{{ product.url }}" class="product-title {% if text_class != blank %}{{ text_class }}{% endif %} {% if settings.product_title_max_lines > 0 %}line-clamp{% endif %}" {% if settings.product_title_max_lines > 0 %}style="--line-clamp-count: {{ settings.product_title_max_lines }}"{% endif %} data-instant>
+              <a
+                href="{{ product.url }}"
+                class="product-card__title product-title {% if text_class != blank %}{{ text_class }}{% endif %} {% if settings.product_title_max_lines > 0 %}line-clamp{% endif %}"
+                {% if settings.product_title_max_lines > 0 %}
+                  style="--line-clamp-count: {{ settings.product_title_max_lines }}"
+                {% endif %}
+                data-instant
+              >
                 {{- product.title -}}
               </a>
             {%- endif -%}
+
+            {% if product.metafields.custom.color_variant_products.value %}
+              <div class="container-variants-product-image">
+                {% for variant_product in product.metafields.custom.color_variant_products.value %}
+                  {%- comment -%}
+                    We assume the color is the last part of the product title after "|".
+                    Example:
+                    "Can-Am Outlander 24V ... | Gray" → "Gray"
+                  {%- endcomment -%}
+                  {% assign raw_color_name = variant_product.title | split: '|' | last | strip %}
+                  {% assign color_name = raw_color_name %}
+                  {% assign color_handle = color_name | handleize %}
+
+                  <div
+                    class="main-color_image-container{% if forloop.first %} active{% endif %}"
+                    data-title="{{ variant_product.title }}"
+                    data-image="{{ variant_product.featured_media | image_url: width: 800 }}"
+                    data-secondary-image="{{ variant_product.media[1] | image_url: width: 800 }}"
+                    data-url="{{ variant_product.url }}"
+                    data-variant-id="{{ variant_product.selected_or_first_available_variant.id }}"
+                    data-handle="{{ variant_product.handle }}"
+                    data-color="{{ color_name | escape }}"
+                  >
+                    <!-- Color dot -->
+                    <span
+                      class="main-color_image {% if color_handle != blank %}color-{{ color_handle }}{% else %}color-unknown{% endif %}"
+                      aria-label="{{ color_name | escape }}"
+                      title="{{ color_name | escape }}"
+                    ></span>
+
+                    <!-- Optional color label -->
+                    <span class="main-color-label">
+                      {{ color_name }}
+                    </span>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
 
             {%- if show_prices -%}
               {%- render 'price-list', product: product, context: 'card' -%}
@@ -158,9 +311,9 @@ endif
 
     {%- if show_swatches and settings.product_color_display != 'hide' -%}
       {%- liquid
-        assign matched_product_option = nil
+        assign matched_product_option = null
         assign color_label_list = 'general.label.color' | t | replace: ', ', ',' | downcase | split: ','
-        
+
         # First, we try to find an option named explicitly "color" in the store's language
         for color_label in color_label_list
           if product.options_by_name[color_label] != blank
@@ -186,12 +339,14 @@ endif
       {%- if matched_product_option != blank -%}
         {%- case settings.product_color_display -%}
           {%- when 'count' -%}
-            <p class="smallcaps text-subdued">{{- 'product.general.available_colors_count' | t: count: matched_product_option.values.size -}}</p>
-
+            <p class="smallcaps text-subdued">
+              {{- 'product.general.available_colors_count' | t: count: matched_product_option.values.size -}}
+            </p>
+{% comment %} 
           {%- when 'swatch' -%}
             <fieldset class="h-stack wrap justify-center gap-1">
               <legend class="sr-only">{{ matched_product_option.name }}</legend>
-              
+
               {%- capture param_name -%}swatch-{{ quick_buy_context }}-{{ section.id }}-{{ block.id }}-{{ product.id }}-{{ matched_product_option.position }}{%- endcapture -%}
 
               {%- liquid
@@ -199,13 +354,107 @@ endif
                   render 'option-value', type: 'swatch', option_value: option_value, param_name: param_name, option_position: matched_product_option.position, output_variant_media: true, size: 'sm'
                 endfor
               -%}
-            </fieldset>
+            </fieldset> {% endcomment %}
         {%- endcase -%}
       {%- endif -%}
     {%- endif -%}
 
     {%- if show_rating -%}
-      {%- render 'product-rating', product: product, show_empty: settings.show_product_rating_if_empty, display_mode: settings.product_rating_mode -%}
+      {%- render 'product-rating',
+        product: product,
+        show_empty: settings.show_product_rating_if_empty,
+        display_mode: settings.product_rating_mode
+      -%}
     {%- endif -%}
   </div>
 </product-card>
+<script>
+  function initVariantBlocks() {
+    const containers = document.querySelectorAll('.container-variants-product-image');
+
+    containers.forEach((container) => {
+      if (container.dataset.initialized === 'true') return;
+      container.dataset.initialized = 'true';
+
+      const images = container.querySelectorAll('.main-color_image-container');
+
+      // Ширина контейнера і блоків з gap
+      const containerWidth = container.clientWidth;
+      const blockWidth = 40; // ширина одного блока
+      const gap = 10; // відстань між блоками
+      const blocksPerRow = Math.floor((containerWidth + gap) / (blockWidth + gap));
+      // додаємо gap до контейнера, бо між останнім блоком і правим краєм gap немає
+
+      // Додаємо клас hidden для блоків, які не вмістились
+      images.forEach((img, index) => {
+        if (index >= blocksPerRow - 1) {
+          img.classList.add('hidden');
+        } else {
+          img.classList.remove('hidden');
+        }
+      });
+
+      // Додаємо кнопку "показати ще", якщо є приховані блоки
+      if (images.length > blocksPerRow && !container.querySelector('.show-more-btn')) {
+        const showMoreBtn = document.createElement('button');
+        showMoreBtn.textContent = '+';
+        showMoreBtn.className = 'show-more-btn';
+        container.append(showMoreBtn);
+
+        showMoreBtn.addEventListener('click', () => {
+          container
+            .querySelectorAll('.main-color_image-container.hidden')
+            .forEach((img) => img.classList.remove('hidden'));
+          showMoreBtn.remove();
+        });
+      }
+
+      // Логіка кліку на блок для зміни основного зображення
+      images.forEach((img) => {
+        img.addEventListener('click', () => {
+          images.forEach((i) => i.classList.remove('active'));
+          img.classList.add('active');
+
+          const variantWrapper = img.closest('div[data-image]');
+          const newImage = variantWrapper?.dataset.image;
+          const newSecondaryImage = variantWrapper?.dataset.secondaryImage;
+          const newTitle = variantWrapper?.dataset.title;
+          const newUrl = variantWrapper?.dataset.url;
+          const newVariantId = variantWrapper?.dataset.variantId;
+          const newHandle = variantWrapper?.dataset.handle;
+
+          const productCard = container.closest('.product-card');
+          const mainImage = productCard?.querySelector('.product-card__image--primary');
+          const secondaryImage = productCard?.querySelector('.product-card__image--secondary');
+          const productLink = productCard?.querySelector('.product-card__media');
+          const titleEl = productCard?.querySelector('.product-card__title');
+          const formInput = productCard?.querySelector('form input[name="id"]');
+          const quickBuyModal = productCard?.querySelector('quick-buy-modal');
+
+          if (mainImage && newImage) {
+            mainImage.src = newImage;
+            mainImage.srcset = newImage;
+            mainImage.alt = newTitle || '';
+          }
+          if (secondaryImage && newSecondaryImage) {
+            secondaryImage.src = newSecondaryImage;
+            secondaryImage.srcset = newSecondaryImage;
+          }
+          if (titleEl && newUrl) titleEl.href = newUrl;
+          if (productLink && newUrl) productLink.href = newUrl;
+          if (titleEl && newTitle) titleEl.textContent = newTitle;
+          if (formInput && newVariantId) formInput.value = newVariantId;
+          if (quickBuyModal && newVariantId && newHandle) {
+            quickBuyModal.setAttribute('handle', `${newHandle}?variant=${newVariantId}`);
+          }
+        });
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initVariantBlocks);
+  document.addEventListener('shopify:section:load', initVariantBlocks);
+
+  const observer = new MutationObserver(() => initVariantBlocks());
+  observer.observe(document.body, { childList: true, subtree: true });
+</script>

@@ -11,6 +11,20 @@
   "type": "header",
   "name": "Header group",
   "sections": {
+    "countdown_condensed_qPVxej": {
+      "type": "countdown-condensed",
+      "disabled": true,
+      "name": "t:sections.countdown_timer.presets.countdown_timer.name",
+      "settings": {
+        "color_scheme": "scheme-280dabbe-f062-4d51-a321-718853361b40",
+        "content": "Black Friday Countdown",
+        "link_text": "",
+        "link_url": "",
+        "expiration_date": "2025-11-08",
+        "expiration_behavior": "leave",
+        "desktop_justification": "space-between"
+      }
+    },
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
@@ -34,6 +48,8 @@
       ],
       "settings": {
         "color_scheme": "scheme-280dabbe-f062-4d51-a321-718853361b40",
+        "background_color": "#ffffff",
+        "main_color": "#1c1c1c",
         "enable_sticky": false,
         "autoplay": false,
         "cycle_speed": 5,
@@ -52,8 +68,8 @@
         "logo": "shopify://shop_images/Logo.png",
         "logo_max_width": 150,
         "logo_mobile_max_width": 125,
-        "menu": "main-menu",
-        "sidebar_menu": "main-menu",
+        "menu": "main-menu-prestige",
+        "sidebar_menu": "main-menu-prestige",
         "menu_open_trigger": "hover",
         "menu_text_font": "heading",
         "enable_search": true,
@@ -72,6 +88,7 @@
     }
   },
   "order": [
+    "countdown_condensed_qPVxej",
     "announcement-bar",
     "header"
   ]

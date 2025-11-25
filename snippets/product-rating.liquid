@@ -42,10 +42,17 @@ Supported variables
     assign rating_decimal = 1
   endif
 -%}
+<script async 
+  type="text/javascript" 
+  data-api-key="pubkey-7X996tgZaB8Mt6G0I73N945abS0FbZ" 
+  id="stamped-script" 
+  src="https://cdn-stamped-io.azureedge.net/files/widget.min.js">
+</script>
 
 {%- unless hide_rating -%}
-  <span class="rating-badge" title="{{ 'product.rating_count' | t: count: rating_count }}">
-    <div class="rating-badge__stars" role="img" aria-label="{{ 'general.rating.info' | t: rating_value: rating_value, rating_max: rating_max }}">
+  {% comment %} <span class="rating-badge" title="{{ 'product.rating_count' | t: count: rating_count }}"> {% endcomment %}
+    <a href='#stamped-main-widget'>
+    {% comment %} <div class="rating-badge__stars" role="img" aria-label="{{ 'general.rating.info' | t: rating_value: rating_value, rating_max: rating_max }}">
       {%- liquid
         if show_single_star
           if rating_count == 0
@@ -75,12 +82,23 @@ Supported variables
           endfor
         endif
       -%}
-    </div>
+    </div> {% endcomment %}
+<div 
+  class="stamped-product-reviews-badge"
+  data-id="{{ product.id }}"
+  data-product-sku="{{ product.handle }}"
+  data-product-title="{{ product.title | escape }}"
+  data-product-type="{{ product.type }}"
+  data-product-url="{{ shop.url }}{{ product.url }}">
+</div>
 
-    {%- if display_mode == 'count' -%}
+
+  </a>
+
+    {% comment %} {%- if display_mode == 'count' -%}
       <span class="smallcaps text-xxs text-subdued">({{ rating_count }})</span>
     {%- else -%}
       <span class="smallcaps text-xxs text-subdued">({{ rating_value }})</span>
-    {%- endif -%}
-  </span>
+    {%- endif -%} {% endcomment %}
+  {% comment %} </span> {% endcomment %}
 {%- endunless -%}
