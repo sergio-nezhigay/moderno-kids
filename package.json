@@ -1,0 +1,16 @@
+{
+  "name": "moderno-kids",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "shopify theme dev --store=moderno-kids.myshopify.com --theme 126671618128",
+    "push": "shopify theme push --store=moderno-kids.myshopify.com --theme 126671618128",
+    "pull": "shopify theme pull --store=moderno-kids.myshopify.com --theme 126671618128"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

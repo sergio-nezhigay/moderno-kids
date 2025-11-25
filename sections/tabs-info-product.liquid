@@ -1,0 +1,574 @@
+<style>
+.product-info-description {
+    grid-column: 1 / 3;
+    grid-row: 3 / 4;
+    margin-bottom: 20px;
+  }
+  
+  .product-no-media .product-info-description {
+    margin-top: 4rem;
+  }
+  
+  @media (min-width: 1200px) {
+    .product-info-description {
+      grid-column: 1 / 3;
+      grid-row: 2 / 4;
+    }
+  }
+
+.tabs-component-content {
+    background-color: #f5f5f5;
+}
+
+.product-tab-navigation .tab-nav-item {
+    display: flex;
+    align-items: center;
+    grid-gap: 0.3rem;
+    font-size: calc(var(--font-body-scale) * 1.2rem);
+  }
+  
+  @media (min-width: 750px) {
+    .product-tab-navigation .tab-nav-item {
+      min-height: 67px;
+      font-size: calc(var(--font-body-scale) * 1.6rem);
+      grid-gap: 0.5rem;
+    }
+  }
+  
+  .product-tab-navigation .tab-nav svg path {
+    fill: rgba(64, 64, 64);
+  }
+  
+  .product-tab-navigation .tab-nav-item-has-reviews svg path {
+    fill: var(--jdgm-star-color, var(--color-product-review-star));
+  }
+  
+  .product-tabs-component .tabs-component-content {
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 0.1rem rgb(var(--color-card-border));
+    margin-top: 15px;
+  }
+  
+  .product-tabs-component .tabs-component-content > :last-child {
+    margin-bottom: 0;
+  }
+  
+  @media (min-width: 750px) {
+    .product-tabs-component .tabs-component-content {
+      padding: 48px;
+      margin-top: 30px;
+    }
+  }  
+
+.tabs-component-content[aria-hidden="true"] {
+  display: none;
+}
+
+.tab-nav {
+  display: flex;
+  align-items: center;
+  grid-gap: 10px;
+  overflow-x: auto;
+  position: relative;
+  padding-right: 40px;
+  padding-bottom: 8px;
+  border-top: 1px solid #e1e1e1;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tab-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-nav-wrap {
+  position: relative;
+}
+
+.tab-nav-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0), rgb(var(--background)));
+  width: 3rem;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tab-nav-wrap.has-overflow::after {
+  opacity: 1;
+}
+
+@media (min-width: 990px) {
+  .tab-nav {
+    grid-gap: 3rem;
+    border-top: 1px solid #e1e1e1;
+    overflow-x: visible;
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+
+  .tab-nav-wrap::after {
+    display: none;
+  }
+
+  .block-section-title-aux .tab-nav {
+    border-top: 0;
+  }
+
+  .block-section-title-aux .tab-nav-item {
+    min-height: 44px;
+  }
+}
+
+.tab-nav-item {
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 4px 0 0;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  height: auto;
+  font-size: calc(var(--font-body-scale) * 1.1rem);
+  line-height: calc(1.25 / var(--font-body-scale));
+  color: rgb(var(--color-foreground-alt));
+  position: relative;
+  font-weight: 600;
+  overflow: hidden;
+  margin-top: -1px;
+  white-space: nowrap;
+  min-width: fit-content;
+}
+
+.tab-nav-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 1.5px;
+  width: 0;
+  left: 0;
+  background: currentColor;
+  transition: width 0.36s ease;
+}
+
+.tab-nav-item::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  height: 16px;
+  width: 16px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateX(calc(-50% + 1px)) rotate(34deg) skew(-24deg);
+  background: rgb(246, 246, 246);
+  transition: top 0.18s ease;
+}
+
+.tab-nav-item.is-active::before {
+  width: calc(100% + 2px);
+}
+
+.tab-nav-item.is-active::after {
+  top: -12px;
+}
+
+.tab-nav-item > svg {
+  fill: rgba(var(--color-foreground), .35);
+  width: 16px;
+  height: 16px;
+}
+
+@media (min-width: 750px) {
+  .tab-nav-item > svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (min-width: 990px) {
+  .tab-nav-item {
+    padding: 31.25px 3.125px 0 0;
+    font-size: calc(var(--font-body-scale) * 1.5rem);
+  }
+
+  .tab-nav-item::before {
+    height: 2px;
+  }
+
+  .tab-nav-item::after {
+    height: 30px;
+    width: 30px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+  }
+
+  .tab-nav-item.is-active::after {
+    top: -24px;
+  }
+}
+
+.tab-nav-item.is-active {
+  color: rgb(206, 51, 60);
+}
+
+[class*="color-accent-"] .tab-nav-item.is-active {
+  color: currentColor;
+}
+
+.tab-nav-item-disabled {
+  cursor: not-allowed;
+}
+
+.tab-nav-item-disabled > * {
+  opacity: 0.5;
+}
+
+@media (max-width: 749px) {
+  .tab-nav {
+    padding-top: 6px;
+  }
+  
+  .product-tabs-component .tabs-component-content {
+    font-size: calc(var(--font-body-scale) * 1.3rem);
+    line-height: 1.4;
+  }
+  
+  .product-info-description {
+    margin-bottom: 15px;
+  }
+  
+  /* Hide desktop tabs on mobile */
+  .product-tab-navigation {
+    display: none;
+  }
+  
+  .product-tabs-component {
+    display: none;
+  }
+  
+  /* Mobile Accordion Styles */
+  .mobile-accordion {
+    display: block;
+  }
+  
+  .accordion-item {
+    border-bottom: 1px solid #e1e1e1;
+  }
+  
+  .accordion-item:first-child {
+    border-top: 1px solid #e1e1e1;
+  }
+  
+  .accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    cursor: pointer;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-size: calc(var(--font-body-scale) * 1.4rem);
+    font-weight: 600;
+    color: rgb(var(--color-foreground));
+    position: relative;
+  }
+  
+  .accordion-header:hover {
+    color: rgb(var(--color-foreground-alt));
+  }
+  
+  .accordion-header-content {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .accordion-header svg {
+    width: 20px;
+    height: 20px;
+    fill: rgba(var(--color-foreground), 0.6);
+  }
+  
+  .accordion-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+  }
+  
+  .accordion-icon::before {
+    content: "+";
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1;
+  }
+  
+  .accordion-item.is-open .accordion-icon {
+    transform: rotate(45deg);
+  }
+  
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0;
+  }
+  
+  .accordion-item.is-open .accordion-content {
+    max-height: none;
+    padding-bottom: 20px;
+  }
+  
+  .accordion-content-inner {
+    font-size: calc(var(--font-body-scale) * 1.3rem);
+    line-height: 1.5;
+    color: rgb(var(--color-foreground-alt));
+  }
+  
+  .accordion-content-inner .rte p {
+    margin-bottom: 1rem;
+  }
+  
+  .accordion-content-inner .rte p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Hide accordion on desktop */
+@media (min-width: 750px) {
+  .mobile-accordion {
+    display: none;
+  }
+}
+</style>
+
+{% assign section_id = section.id %}
+<div class="product-info-description container">
+    <div class="product-info-description-content">
+      <tabs-navigation for="TabComponent-{{ section_id }}" class="product-tab-navigation">
+        <div class="tab-nav-wrap">
+          <div class="tab-nav">
+            {% for block in section.blocks %}
+              {% if block.type == 'tab' %}
+                <a href="#" class="tab-nav-item {% if forloop.first %}is-active{% endif %}" data-handle="{{ section_id }}-{{ block.id }}">
+                  {% if block.settings.icon != blank %}
+                    {% render 'icons', icon: block.settings.icon %}
+                  {% endif %}
+                  {{ block.settings.title | upcase }}
+                </a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </tabs-navigation>
+
+      <tabs-component id="TabComponent-{{ section_id }}" class="product-tabs-component">
+        {% for block in section.blocks %}
+          {% if block.type == 'tab' %}
+            <div class="tabs-component-content " data-handle="{{ section_id }}-{{ block.id }}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+              {% if block.settings.content != blank %}
+                <div class="rte">
+                  {{ block.settings.content }}
+                </div>
+              {% else %}
+                <p>{{ block.settings.placeholder_text | default: 'Share additional product information such as usage instructions, sizing guides, etc.' }}</p>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </tabs-component>
+
+      <!-- Mobile Accordion -->
+      <div class="mobile-accordion">
+        {% for block in section.blocks %}
+          {% if block.type == 'tab' %}
+            <div class="accordion-item" data-handle="{{ section_id }}-{{ block.id }}">
+              <button class="accordion-header" type="button" aria-expanded="false">
+                <div class="accordion-header-content">
+                  {% if block.settings.icon != blank %}
+                    {% render 'icons', icon: block.settings.icon %}
+                  {% endif %}
+                  <span>{{ block.settings.title | upcase }}</span>
+                </div>
+                <div class="accordion-icon"></div>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-content-inner">
+                  {% if block.settings.content != blank %}
+                    <div class="rte">
+                      {{ block.settings.content }}
+                    </div>
+                  {% else %}
+                    <p>{{ block.settings.placeholder_text | default: 'Share additional product information such as usage instructions, sizing guides, etc.' }}</p>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+<script>
+  class TabsNavigation extends HTMLElement {
+    constructor() {
+      super();
+      this.tabsComponent = document.getElementById(this.getAttribute('for'));
+      this.tabButtons = this.querySelectorAll('.tab-nav-item');
+      this.tabNav = this.querySelector('.tab-nav');
+      this.tabNavWrap = this.querySelector('.tab-nav-wrap');
+      
+      this.tabButtons.forEach(button => {
+        button.addEventListener('click', this.handleTabClick.bind(this));
+      });
+
+      this.checkOverflow();
+      window.addEventListener('resize', () => this.checkOverflow());
+    }
+
+    checkOverflow() {
+      if (this.tabNav && this.tabNavWrap) {
+        const hasOverflow = this.tabNav.scrollWidth > this.tabNav.clientWidth;
+        this.tabNavWrap.classList.toggle('has-overflow', hasOverflow);
+      }
+    }
+
+    handleTabClick(event) {
+      event.preventDefault();
+      const clickedTab = event.currentTarget;
+      const tabHandle = clickedTab.getAttribute('data-handle');
+      
+      this.tabButtons.forEach(button => {
+        button.classList.remove('is-active');
+      });
+      clickedTab.classList.add('is-active');
+      
+      if (this.tabsComponent) {
+        const tabContents = this.tabsComponent.querySelectorAll('.tabs-component-content');
+        tabContents.forEach(content => {
+          if (content.getAttribute('data-handle') === tabHandle) {
+            content.setAttribute('aria-hidden', 'false');
+          } else {
+            content.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+    }
+  }
+
+  class TabsComponent extends HTMLElement {
+    constructor() {
+      super();
+      this.initMobileAccordion();
+    }
+
+    initMobileAccordion() {
+      const accordionHeaders = document.querySelectorAll('.accordion-header');
+      
+      accordionHeaders.forEach(header => {
+        header.addEventListener('click', (e) => {
+          const accordionItem = header.closest('.accordion-item');
+          const isOpen = accordionItem.classList.contains('is-open');
+          
+          // Close all accordion items
+          document.querySelectorAll('.accordion-item').forEach(item => {
+            item.classList.remove('is-open');
+            item.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
+          });
+          
+          // Open clicked item if it wasn't already open
+          if (!isOpen) {
+            accordionItem.classList.add('is-open');
+            header.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+  }
+
+  customElements.define('tabs-navigation', TabsNavigation);
+  customElements.define('tabs-component', TabsComponent);
+</script>
+
+{% schema %}
+{
+  "name": "Product Tabs",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product Information Tabs"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tab Title",
+          "default": "Tab"
+        },
+        {
+          "type": "html",
+          "id": "icon",
+          "label": "Tab Icon (SVG)",
+          "info": "Optional SVG icon for the tab"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Tab Content"
+        },
+        {
+          "type": "text",
+          "id": "placeholder_text",
+          "label": "Placeholder Text",
+          "default": "Share additional product information such as usage instructions, sizing guides, etc."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Tabs",
+      "blocks": [
+        {
+          "type": "tab",
+          "settings": {
+            "title": "Description"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "title": "Product Care"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "title": "Gallery"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

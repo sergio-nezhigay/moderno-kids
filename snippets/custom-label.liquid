@@ -1,0 +1,79 @@
+{% capture product_meta_labels %}
+  {% for tag in product.tags %}
+    {% if tag contains '__label:' %}
+      <span class="label label--custom">{{ tag | split: '__label:' | last }}</span>
+      {% break %}
+    {% endif %}
+  {% endfor %}
+  
+
+  {% unless product.available %}
+<span class="label label--sold-out">SOLD OUT</span>
+
+  {% endunless %}
+
+{% endcapture %}
+
+{% comment %} Виводимо лейбли тільки якщо вони є {% endcomment %}
+{% if product_meta_labels != blank %}
+  <div class="product-meta__labels">
+    {{ product_meta_labels }}
+  </div>
+{% endif %}
+
+<style>
+
+.label {
+  display: inline-block;
+  padding: 8px 15px;
+  font-size: 11px;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+
+.label--sold-out,
+.label--unavailable {
+  color: #ffffff;
+ background: #dc4c40;
+  
+}
+
+.label--on-sale {
+  color: #ffffff;
+ background: #dc4c40;
+}
+
+.label--custom {
+  color: #ffffff;
+  background: #dc4c40;
+  font-family: 'Open Sans';
+  font-weight: 400;
+}
+
+
+.product-meta__labels {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.product-meta__labels:not(:empty) {
+  margin-top: 12px;
+}
+
+@media screen and (min-width: 500px) {
+  .label {
+    padding: 8px 15px;
+    font-size: 12px;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .label {
+    font-size: 13px;
+  }
+}
+  .product-meta__labels {
+    text-align: center;
+  }
+</style>
