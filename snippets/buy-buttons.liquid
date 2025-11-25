@@ -102,6 +102,7 @@ Supported variables
   {%- liquid
     assign variant_picker_block = section.blocks | where: 'type', 'variant_picker' | first
     assign recipient_feature_active = false
+    assign show_payment_button = false
 
     if product.gift_card? and show_gift_card_recipient
       assign recipient_feature_active = true
